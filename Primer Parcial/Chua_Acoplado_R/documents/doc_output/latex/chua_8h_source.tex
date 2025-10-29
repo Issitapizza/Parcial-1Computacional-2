@@ -1,0 +1,37 @@
+\doxysection{chua.\+h}
+\hypertarget{chua_8h_source}{}\label{chua_8h_source}\mbox{\hyperlink{chua_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{chua_8h_source_l00001}00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{\Hypertarget{chua_8h_source_l00002}00002\ \textcolor{preprocessor}{\#include\ <cmath>}}
+\DoxyCodeLine{\Hypertarget{chua_8h_source_l00003}00003\ \textcolor{preprocessor}{\#include\ "{}vec3.h"{}}}
+\DoxyCodeLine{\Hypertarget{chua_8h_source_l00004}00004\ }
+\DoxyCodeLine{\Hypertarget{chua_8h_source_l00005}00005\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structChuaParams}{ChuaParams}}\ \{}
+\DoxyCodeLine{\Hypertarget{chua_8h_source_l00006}00006\ \ \ \ \ \textcolor{comment}{//\ Elementos\ pasivos}}
+\DoxyCodeLine{\Hypertarget{chua_8h_source_l00007}00007\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structChuaParams_abb007ed8f23506f4c325feb315353718}{C1}};\ \ \ \textcolor{comment}{//\ F}}
+\DoxyCodeLine{\Hypertarget{chua_8h_source_l00008}00008\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structChuaParams_ae12d890ac314799d2f95ba6a494f145b}{C2}};\ \ \ \textcolor{comment}{//\ F}}
+\DoxyCodeLine{\Hypertarget{chua_8h_source_l00009}00009\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structChuaParams_a2c651663320d7a218740ca5fe338da0b}{L}};\ \ \ \ \textcolor{comment}{//\ H}}
+\DoxyCodeLine{\Hypertarget{chua_8h_source_l00010}00010\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structChuaParams_aa8e528d22e1cebbde3b5e90d613962ea}{R}};\ \ \ \ \textcolor{comment}{//\ Ohm}}
+\DoxyCodeLine{\Hypertarget{chua_8h_source_l00011}00011\ }
+\DoxyCodeLine{\Hypertarget{chua_8h_source_l00012}00012\ \ \ \ \ \textcolor{comment}{//\ No\ linealidad\ (diodo\ de\ Chua)}}
+\DoxyCodeLine{\Hypertarget{chua_8h_source_l00013}00013\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structChuaParams_afb84e74b3a4433125b671f2f42750d57}{m0}};\ \ \ \textcolor{comment}{//\ S\ (pendiente\ interna,\ más\ negativa)}}
+\DoxyCodeLine{\Hypertarget{chua_8h_source_l00014}00014\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structChuaParams_ab7a903be9bc3be108f7693c3d48d6452}{m1}};\ \ \ \textcolor{comment}{//\ S\ (pendiente\ externa,\ menos\ negativa)}}
+\DoxyCodeLine{\Hypertarget{chua_8h_source_l00015}00015\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structChuaParams_aafd4439289fb37b9740a47ae3890464a}{Bp}};\ \ \ \textcolor{comment}{//\ V\ (breakpoint)}}
+\DoxyCodeLine{\Hypertarget{chua_8h_source_l00016}00016\ }
+\DoxyCodeLine{\Hypertarget{chua_8h_source_l00017}00017\ \ \ \ \ \textcolor{comment}{//\ Derivada\ (campo\ vectorial):\ y\ =\ (v1,\ v2,\ iL)}}
+\DoxyCodeLine{\Hypertarget{chua_8h_source_l00018}\mbox{\hyperlink{structChuaParams_a824caf6e392712787f655a1e204e4089}{00018}}\ \ \ \ \ Vec3\ \mbox{\hyperlink{structChuaParams_a824caf6e392712787f655a1e204e4089}{deriv}}(\textcolor{keywordtype}{double}\ t,\ \textcolor{keyword}{const}\ Vec3\&\ y)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{chua_8h_source_l00019}00019\ \ \ \ \ \ \ \ \ (void)t;\ \textcolor{comment}{//\ no\ explícitamente\ dependiente\ de\ t}}
+\DoxyCodeLine{\Hypertarget{chua_8h_source_l00020}00020\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ v1\ =\ y.x,\ v2\ =\ y.y,\ iL\ =\ y.z;}
+\DoxyCodeLine{\Hypertarget{chua_8h_source_l00021}00021\ }
+\DoxyCodeLine{\Hypertarget{chua_8h_source_l00022}00022\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ \mbox{\hyperlink{main_8cpp_a4e2936a8f65cfeeec88c7598d6ae61a7}{g}}\ =\ [\&](\textcolor{keywordtype}{double}\ v)\{}
+\DoxyCodeLine{\Hypertarget{chua_8h_source_l00023}00023\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{structChuaParams_ab7a903be9bc3be108f7693c3d48d6452}{m1}}*v\ +\ 0.5*(\mbox{\hyperlink{structChuaParams_afb84e74b3a4433125b671f2f42750d57}{m0}}\ -\/\ \mbox{\hyperlink{structChuaParams_ab7a903be9bc3be108f7693c3d48d6452}{m1}})*(\ std::fabs(v\ +\ \mbox{\hyperlink{structChuaParams_aafd4439289fb37b9740a47ae3890464a}{Bp}})\ -\/\ std::fabs(v\ -\/\ \mbox{\hyperlink{structChuaParams_aafd4439289fb37b9740a47ae3890464a}{Bp}})\ );}
+\DoxyCodeLine{\Hypertarget{chua_8h_source_l00024}00024\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{\Hypertarget{chua_8h_source_l00025}00025\ }
+\DoxyCodeLine{\Hypertarget{chua_8h_source_l00026}00026\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ dv1\ =\ (\ (v2\ -\/\ v1)/\mbox{\hyperlink{structChuaParams_aa8e528d22e1cebbde3b5e90d613962ea}{R}}\ -\/\ \mbox{\hyperlink{main_8cpp_a4e2936a8f65cfeeec88c7598d6ae61a7}{g}}(v1)\ )\ /\ \mbox{\hyperlink{structChuaParams_abb007ed8f23506f4c325feb315353718}{C1}};}
+\DoxyCodeLine{\Hypertarget{chua_8h_source_l00027}00027\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ dv2\ =\ (\ (v1\ -\/\ v2)/\mbox{\hyperlink{structChuaParams_aa8e528d22e1cebbde3b5e90d613962ea}{R}}\ +\ iL\ \ \ )\ /\ \mbox{\hyperlink{structChuaParams_ae12d890ac314799d2f95ba6a494f145b}{C2}};}
+\DoxyCodeLine{\Hypertarget{chua_8h_source_l00028}00028\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ diL\ =\ (\ -\/v2\ )\ /\ \mbox{\hyperlink{structChuaParams_a2c651663320d7a218740ca5fe338da0b}{L}};}
+\DoxyCodeLine{\Hypertarget{chua_8h_source_l00029}00029\ }
+\DoxyCodeLine{\Hypertarget{chua_8h_source_l00030}00030\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ Vec3\{\ dv1,\ dv2,\ diL\ \};}
+\DoxyCodeLine{\Hypertarget{chua_8h_source_l00031}00031\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{chua_8h_source_l00032}00032\ \};}
+
+\end{DoxyCode}

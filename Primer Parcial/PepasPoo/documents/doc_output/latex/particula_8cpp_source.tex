@@ -1,0 +1,71 @@
+\doxysection{particula.\+cpp}
+\hypertarget{particula_8cpp_source}{}\label{particula_8cpp_source}\mbox{\hyperlink{particula_8cpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00001}00001\ \textcolor{comment}{//\ particula.cpp}}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00002}00002\ }
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00003}00003\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{particula_8h}{particula.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <algorithm>}}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00005}00005\ }
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00006}\mbox{\hyperlink{structCuerpo_a123bf32906b254063a8424bdc3862db0}{00006}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{structCuerpo_a123bf32906b254063a8424bdc3862db0}{Cuerpo::Inicie}}(\textcolor{keywordtype}{double}\ x0,\ \textcolor{keywordtype}{double}\ y0,\ \textcolor{keywordtype}{double}\ Vx0,\ \textcolor{keywordtype}{double}\ Vy0,\ \textcolor{keywordtype}{double}\ m0,\ \textcolor{keywordtype}{double}\ R0)\{}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00007}00007\ \ \ \ \ \mbox{\hyperlink{structCuerpo_a12221e3560f03913fbd8de22a051041c}{x}}=x0;\ \mbox{\hyperlink{structCuerpo_a185e33665c415a5860d50757d36a59ef}{y}}=y0;\ \mbox{\hyperlink{structCuerpo_a2a922e0f91297bae34b80bde5755deb9}{Vx}}=Vx0;\ \mbox{\hyperlink{structCuerpo_a1a4a387d54448789e0e7625be9bc0771}{Vy}}=Vy0;\ \mbox{\hyperlink{structCuerpo_ab6d4073e0eb113b5ca7bf8fdf10d82d9}{m}}=m0;\ \mbox{\hyperlink{structCuerpo_adb6f8df365c3d2a991e2d1872e0ace39}{R}}=R0;}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00008}00008\ \}}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00009}00009\ }
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00010}\mbox{\hyperlink{structCuerpo_a4f228e761c73109db56a018ea5947b02}{00010}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{structCuerpo_a4f228e761c73109db56a018ea5947b02}{Cuerpo::Muevase}}(\textcolor{keywordtype}{double}\ dt)\{}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00011}00011\ \ \ \ \ \mbox{\hyperlink{structCuerpo_a12221e3560f03913fbd8de22a051041c}{x}}\ +=\ \mbox{\hyperlink{structCuerpo_a2a922e0f91297bae34b80bde5755deb9}{Vx}}*dt;}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00012}00012\ \ \ \ \ \mbox{\hyperlink{structCuerpo_a185e33665c415a5860d50757d36a59ef}{y}}\ +=\ \mbox{\hyperlink{structCuerpo_a1a4a387d54448789e0e7625be9bc0771}{Vy}}*dt;}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00013}00013\ \}}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00014}00014\ }
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00015}\mbox{\hyperlink{structCuerpo_afdf528e6cc9f5c14182cc3e893dbc4e4}{00015}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{structCuerpo_afdf528e6cc9f5c14182cc3e893dbc4e4}{Cuerpo::ReboteParedes}}(\textcolor{keywordtype}{double}\ W,\ \textcolor{keywordtype}{double}\ H)\{}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00016}00016\ \ \ \ \ \textcolor{keywordflow}{if}(\mbox{\hyperlink{structCuerpo_a12221e3560f03913fbd8de22a051041c}{x}}\ -\/\ \mbox{\hyperlink{structCuerpo_adb6f8df365c3d2a991e2d1872e0ace39}{R}}\ <\ 0)\{\ \mbox{\hyperlink{structCuerpo_a12221e3560f03913fbd8de22a051041c}{x}}\ =\ \mbox{\hyperlink{structCuerpo_adb6f8df365c3d2a991e2d1872e0ace39}{R}};\ \mbox{\hyperlink{structCuerpo_a2a922e0f91297bae34b80bde5755deb9}{Vx}}\ =\ -\/\mbox{\hyperlink{structCuerpo_a2a922e0f91297bae34b80bde5755deb9}{Vx}};\ \}}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00017}00017\ \ \ \ \ \textcolor{keywordflow}{if}(\mbox{\hyperlink{structCuerpo_a12221e3560f03913fbd8de22a051041c}{x}}\ +\ \mbox{\hyperlink{structCuerpo_adb6f8df365c3d2a991e2d1872e0ace39}{R}}\ >\ W)\{\ \mbox{\hyperlink{structCuerpo_a12221e3560f03913fbd8de22a051041c}{x}}\ =\ W\ -\/\ \mbox{\hyperlink{structCuerpo_adb6f8df365c3d2a991e2d1872e0ace39}{R}};\ \mbox{\hyperlink{structCuerpo_a2a922e0f91297bae34b80bde5755deb9}{Vx}}\ =\ -\/\mbox{\hyperlink{structCuerpo_a2a922e0f91297bae34b80bde5755deb9}{Vx}};\ \}}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00018}00018\ \ \ \ \ \textcolor{keywordflow}{if}(\mbox{\hyperlink{structCuerpo_a185e33665c415a5860d50757d36a59ef}{y}}\ -\/\ \mbox{\hyperlink{structCuerpo_adb6f8df365c3d2a991e2d1872e0ace39}{R}}\ <\ 0)\{\ \mbox{\hyperlink{structCuerpo_a185e33665c415a5860d50757d36a59ef}{y}}\ =\ \mbox{\hyperlink{structCuerpo_adb6f8df365c3d2a991e2d1872e0ace39}{R}};\ \mbox{\hyperlink{structCuerpo_a1a4a387d54448789e0e7625be9bc0771}{Vy}}\ =\ -\/\mbox{\hyperlink{structCuerpo_a1a4a387d54448789e0e7625be9bc0771}{Vy}};\ \}}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00019}00019\ \ \ \ \ \textcolor{keywordflow}{if}(\mbox{\hyperlink{structCuerpo_a185e33665c415a5860d50757d36a59ef}{y}}\ +\ \mbox{\hyperlink{structCuerpo_adb6f8df365c3d2a991e2d1872e0ace39}{R}}\ >\ H)\{\ \mbox{\hyperlink{structCuerpo_a185e33665c415a5860d50757d36a59ef}{y}}\ =\ H\ -\/\ \mbox{\hyperlink{structCuerpo_adb6f8df365c3d2a991e2d1872e0ace39}{R}};\ \mbox{\hyperlink{structCuerpo_a1a4a387d54448789e0e7625be9bc0771}{Vy}}\ =\ -\/\mbox{\hyperlink{structCuerpo_a1a4a387d54448789e0e7625be9bc0771}{Vy}};\ \}}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00020}00020\ \}}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00021}00021\ }
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00022}\mbox{\hyperlink{particula_8cpp_acf654102954b57265bd1cc9453c543ee}{00022}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{particula_8cpp_acf654102954b57265bd1cc9453c543ee}{Colision}}(\mbox{\hyperlink{structCuerpo}{Cuerpo}}\ \&p1,\ \mbox{\hyperlink{structCuerpo}{Cuerpo}}\ \&p2)\{}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00023}00023\ \ \ \ \ \textcolor{keywordtype}{double}\ dx\ =\ p2.\mbox{\hyperlink{structCuerpo_a12221e3560f03913fbd8de22a051041c}{x}}\ -\/\ p1.\mbox{\hyperlink{structCuerpo_a12221e3560f03913fbd8de22a051041c}{x}},\ dy\ =\ p2.\mbox{\hyperlink{structCuerpo_a185e33665c415a5860d50757d36a59ef}{y}}\ -\/\ p1.\mbox{\hyperlink{structCuerpo_a185e33665c415a5860d50757d36a59ef}{y}};}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00024}00024\ \ \ \ \ \textcolor{keywordtype}{double}\ dist2\ =\ dx*dx\ +\ dy*dy;}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00025}00025\ \ \ \ \ \textcolor{keywordtype}{double}\ Rsum\ \ =\ p1.\mbox{\hyperlink{structCuerpo_adb6f8df365c3d2a991e2d1872e0ace39}{R}}\ +\ p2.\mbox{\hyperlink{structCuerpo_adb6f8df365c3d2a991e2d1872e0ace39}{R}};}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00026}00026\ }
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00027}00027\ \ \ \ \ \textcolor{keywordflow}{if}(dist2\ >=\ Rsum*Rsum)\ \textcolor{keywordflow}{return};\ \textcolor{comment}{//\ no\ hay\ contacto}}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00028}00028\ }
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00029}00029\ \ \ \ \ \textcolor{keywordtype}{double}\ dist\ =\ sqrt(dist2);}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00030}00030\ \ \ \ \ \textcolor{keywordflow}{if}(dist\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00031}00031\ \ \ \ \ \ \ \ \ dist\ =\ 1e-\/12;}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00032}00032\ \ \ \ \ \ \ \ \ dx\ =\ Rsum;\ dy\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00033}00033\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00034}00034\ }
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00035}00035\ \ \ \ \ \textcolor{keywordtype}{double}\ nx\ =\ dx/dist,\ ny\ =\ dy/dist;}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00036}00036\ }
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00037}00037\ \ \ \ \ \textcolor{keywordtype}{double}\ dvx\ =\ p1.\mbox{\hyperlink{structCuerpo_a2a922e0f91297bae34b80bde5755deb9}{Vx}}\ -\/\ p2.\mbox{\hyperlink{structCuerpo_a2a922e0f91297bae34b80bde5755deb9}{Vx}};}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00038}00038\ \ \ \ \ \textcolor{keywordtype}{double}\ dvy\ =\ p1.\mbox{\hyperlink{structCuerpo_a1a4a387d54448789e0e7625be9bc0771}{Vy}}\ -\/\ p2.\mbox{\hyperlink{structCuerpo_a1a4a387d54448789e0e7625be9bc0771}{Vy}};}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00039}00039\ \ \ \ \ \textcolor{keywordtype}{double}\ vn\ \ =\ dvx*nx\ +\ dvy*ny;}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00040}00040\ }
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00041}00041\ \ \ \ \ \textcolor{keywordflow}{if}(vn\ >\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00042}00042\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ overlap\ =\ Rsum\ -\/\ dist;}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00043}00043\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}(overlap\ >\ 0)\{}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00044}00044\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ invM\ =\ 1.0/p1.\mbox{\hyperlink{structCuerpo_ab6d4073e0eb113b5ca7bf8fdf10d82d9}{m}}\ +\ 1.0/p2.\mbox{\hyperlink{structCuerpo_ab6d4073e0eb113b5ca7bf8fdf10d82d9}{m}};}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00045}00045\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ w1\ =\ (1.0/p1.\mbox{\hyperlink{structCuerpo_ab6d4073e0eb113b5ca7bf8fdf10d82d9}{m}})/invM,\ w2\ =\ (1.0/p2.\mbox{\hyperlink{structCuerpo_ab6d4073e0eb113b5ca7bf8fdf10d82d9}{m}})/invM;}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00046}00046\ \ \ \ \ \ \ \ \ \ \ \ \ p1.\mbox{\hyperlink{structCuerpo_a12221e3560f03913fbd8de22a051041c}{x}}\ -\/=\ w1*overlap*nx;\ p1.\mbox{\hyperlink{structCuerpo_a185e33665c415a5860d50757d36a59ef}{y}}\ -\/=\ w1*overlap*ny;}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00047}00047\ \ \ \ \ \ \ \ \ \ \ \ \ p2.\mbox{\hyperlink{structCuerpo_a12221e3560f03913fbd8de22a051041c}{x}}\ +=\ w2*overlap*nx;\ p2.\mbox{\hyperlink{structCuerpo_a185e33665c415a5860d50757d36a59ef}{y}}\ +=\ w2*overlap*ny;}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00048}00048\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00049}00049\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00050}00050\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00051}00051\ }
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00052}00052\ \ \ \ \ \textcolor{keywordtype}{double}\ invM1\ =\ 1.0/p1.\mbox{\hyperlink{structCuerpo_ab6d4073e0eb113b5ca7bf8fdf10d82d9}{m}},\ invM2\ =\ 1.0/p2.\mbox{\hyperlink{structCuerpo_ab6d4073e0eb113b5ca7bf8fdf10d82d9}{m}};}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00053}00053\ \ \ \ \ \textcolor{keywordtype}{double}\ J\ =\ -\/(1.0\ +\ 1.0)\ *\ vn\ /\ (invM1\ +\ invM2);}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00054}00054\ }
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00055}00055\ \ \ \ \ \textcolor{keywordtype}{double}\ Jx\ =\ J*nx,\ Jy\ =\ J*ny;}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00056}00056\ \ \ \ \ p1.\mbox{\hyperlink{structCuerpo_a2a922e0f91297bae34b80bde5755deb9}{Vx}}\ +=\ Jx*invM1;\ p1.\mbox{\hyperlink{structCuerpo_a1a4a387d54448789e0e7625be9bc0771}{Vy}}\ +=\ Jy*invM1;}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00057}00057\ \ \ \ \ p2.\mbox{\hyperlink{structCuerpo_a2a922e0f91297bae34b80bde5755deb9}{Vx}}\ -\/=\ Jx*invM2;\ p2.\mbox{\hyperlink{structCuerpo_a1a4a387d54448789e0e7625be9bc0771}{Vy}}\ -\/=\ Jy*invM2;}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00058}00058\ }
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00059}00059\ \ \ \ \ \textcolor{keywordtype}{double}\ overlap\ =\ Rsum\ -\/\ dist;}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00060}00060\ \ \ \ \ \textcolor{keywordflow}{if}(overlap\ >\ 0)\{}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00061}00061\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ invM\ =\ invM1\ +\ invM2;}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00062}00062\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ w1\ =\ invM1/invM,\ w2\ =\ invM2/invM;}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00063}00063\ \ \ \ \ \ \ \ \ p1.\mbox{\hyperlink{structCuerpo_a12221e3560f03913fbd8de22a051041c}{x}}\ -\/=\ w1*overlap*nx;\ p1.\mbox{\hyperlink{structCuerpo_a185e33665c415a5860d50757d36a59ef}{y}}\ -\/=\ w1*overlap*ny;}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00064}00064\ \ \ \ \ \ \ \ \ p2.\mbox{\hyperlink{structCuerpo_a12221e3560f03913fbd8de22a051041c}{x}}\ +=\ w2*overlap*nx;\ p2.\mbox{\hyperlink{structCuerpo_a185e33665c415a5860d50757d36a59ef}{y}}\ +=\ w2*overlap*ny;}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00065}00065\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{particula_8cpp_source_l00066}00066\ \}}
+
+\end{DoxyCode}

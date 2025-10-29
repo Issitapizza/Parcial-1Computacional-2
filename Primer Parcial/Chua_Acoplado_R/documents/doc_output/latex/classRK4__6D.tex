@@ -1,0 +1,55 @@
+\doxysection{RK4\+\_\+6D Class Reference}
+\hypertarget{classRK4__6D}{}\label{classRK4__6D}\index{RK4\_6D@{RK4\_6D}}
+
+
+{\ttfamily \#include $<$rk4\+\_\+6d.\+h$>$}
+
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static \mbox{\hyperlink{structVec6}{Vec6}} \mbox{\hyperlink{classRK4__6D_a0ea0c83250dfe6cfc24d0f2e7ac208ec}{step}} (const std\+::function$<$ \mbox{\hyperlink{structVec6}{Vec6}}(double, const \mbox{\hyperlink{structVec6}{Vec6}} \&)$>$ \&f, double t, const \mbox{\hyperlink{structVec6}{Vec6}} \&y, double h)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \mbox{\hyperlink{rk4__6d_8h_source_l00005}{5}} of file \mbox{\hyperlink{rk4__6d_8h_source}{rk4\+\_\+6d.\+h}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classRK4__6D_a0ea0c83250dfe6cfc24d0f2e7ac208ec}\label{classRK4__6D_a0ea0c83250dfe6cfc24d0f2e7ac208ec} 
+\index{RK4\_6D@{RK4\_6D}!step@{step}}
+\index{step@{step}!RK4\_6D@{RK4\_6D}}
+\doxysubsubsection{\texorpdfstring{step()}{step()}}
+{\footnotesize\ttfamily static \mbox{\hyperlink{structVec6}{Vec6}} RK4\+\_\+6\+D\+::step (\begin{DoxyParamCaption}\item[{const std\+::function$<$ \mbox{\hyperlink{structVec6}{Vec6}}(double, const \mbox{\hyperlink{structVec6}{Vec6}} \&)$>$ \&}]{f,  }\item[{double}]{t,  }\item[{const \mbox{\hyperlink{structVec6}{Vec6}} \&}]{y,  }\item[{double}]{h }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Definition at line \mbox{\hyperlink{rk4__6d_8h_source_l00007}{7}} of file \mbox{\hyperlink{rk4__6d_8h_source}{rk4\+\_\+6d.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00008\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00009\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structVec6}{Vec6}}\ k1\ =\ f(t,y);}
+\DoxyCodeLine{00010\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structVec6}{Vec6}}\ k2\ =\ f(t+0.5*h,\ y\ +\ k1*(0.5*h));}
+\DoxyCodeLine{00011\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structVec6}{Vec6}}\ k3\ =\ f(t+0.5*h,\ y\ +\ k2*(0.5*h));}
+\DoxyCodeLine{00012\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structVec6}{Vec6}}\ k4\ =\ f(t+h,\ y\ +\ k3*h);}
+\DoxyCodeLine{00013\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ y\ +\ (k1\ +\ k2*2.0\ +\ k3*2.0\ +\ k4)*(h/6.0);}
+\DoxyCodeLine{00014\ \ \ \ \ \}}
+
+\end{DoxyCode}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=239pt]{classRK4__6D_a0ea0c83250dfe6cfc24d0f2e7ac208ec_icgraph}
+\end{center}
+\end{figure}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{rk4__6d_8h}{rk4\+\_\+6d.\+h}}\end{DoxyCompactItemize}

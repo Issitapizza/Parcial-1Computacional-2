@@ -1,0 +1,93 @@
+\doxysection{simulacion.\+cpp}
+\hypertarget{simulacion_8cpp_source}{}\label{simulacion_8cpp_source}\mbox{\hyperlink{simulacion_8cpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00001}00001\ \textcolor{comment}{//\ simulacion.cpp}}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00002}00002\ }
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00003}00003\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{simulacion_8h}{simulacion.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <random>}}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <fstream>}}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ <iomanip>}}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00007}00007\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00008}00008\ \textcolor{preprocessor}{\#include\ <algorithm>}}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00009}00009\ \textcolor{preprocessor}{\#include\ <cmath>}}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00010}00010\ }
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00011}\mbox{\hyperlink{classSimulacion_a81f20be1b29589d8124cf86abaaa44c6}{00011}}\ \mbox{\hyperlink{classSimulacion_a81f20be1b29589d8124cf86abaaa44c6}{Simulacion::Simulacion}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structParametros}{Parametros}}\&\ par)\ :\ par\_(par),\ P\_(par.N)\ \{\}}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00012}00012\ }
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00013}\mbox{\hyperlink{classSimulacion_ad88be837d65b813ac97f43e2b2ffae03}{00013}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSimulacion_ad88be837d65b813ac97f43e2b2ffae03}{Simulacion::InicializarParticulas}}()\{}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00014}00014\ \ \ \ \ std::random\_device\ rd;}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00015}00015\ \ \ \ \ std::mt19937\_64\ gen(rd());}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00016}00016\ \ \ \ \ std::uniform\_real\_distribution<double>\ unif01(0.0,\ 1.0);}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00017}00017\ \ \ \ \ \textcolor{keyword}{auto}\ rand\_angle\ =\ [\&]()\{\ \textcolor{keywordflow}{return}\ 2.0*M\_PI*unif01(gen);\ \};}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00018}00018\ \ \ \ \ \textcolor{keyword}{auto}\ rand\_speed\ =\ [\&]()\{}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00019}00019\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classSimulacion_a3660e6f6a103c08ddcbb409797d11e40}{par\_}}.\mbox{\hyperlink{structParametros_a8003bc9c9e5ffb1cccbbbf06ca016120}{vmin}}\ +\ (\mbox{\hyperlink{classSimulacion_a3660e6f6a103c08ddcbb409797d11e40}{par\_}}.\mbox{\hyperlink{structParametros_af5c3609ed03b87e4447d8ddbbb767bfc}{vmax}}\ -\/\ \mbox{\hyperlink{classSimulacion_a3660e6f6a103c08ddcbb409797d11e40}{par\_}}.\mbox{\hyperlink{structParametros_a8003bc9c9e5ffb1cccbbbf06ca016120}{vmin}})*unif01(gen);}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00020}00020\ \ \ \ \ \};}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00021}00021\ }
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00022}00022\ \ \ \ \ \textcolor{keywordtype}{int}\ cols\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(ceil(sqrt(\textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{double}\textcolor{keyword}{>}(\mbox{\hyperlink{classSimulacion_a3660e6f6a103c08ddcbb409797d11e40}{par\_}}.\mbox{\hyperlink{structParametros_a483cff2f8801ea4ab7bfff9e12923a1a}{N}}))));}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00023}00023\ \ \ \ \ \textcolor{keywordtype}{int}\ rows\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(ceil(\textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{double}\textcolor{keyword}{>}(\mbox{\hyperlink{classSimulacion_a3660e6f6a103c08ddcbb409797d11e40}{par\_}}.\mbox{\hyperlink{structParametros_a483cff2f8801ea4ab7bfff9e12923a1a}{N}})/cols));}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00025}00025\ \ \ \ \ \textcolor{keywordtype}{double}\ cellW\ =\ \mbox{\hyperlink{classSimulacion_a3660e6f6a103c08ddcbb409797d11e40}{par\_}}.\mbox{\hyperlink{structParametros_a78dbf97e441e3b8fa1a5d523d49644ac}{W}}\ /\ cols;}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00026}00026\ \ \ \ \ \textcolor{keywordtype}{double}\ cellH\ =\ \mbox{\hyperlink{classSimulacion_a3660e6f6a103c08ddcbb409797d11e40}{par\_}}.\mbox{\hyperlink{structParametros_a3e59eebc900ecf5813f1a03291c8d244}{H}}\ /\ rows;}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00027}00027\ }
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00028}00028\ \ \ \ \ \textcolor{keywordtype}{double}\ minCell\ =\ std::min(cellW,\ cellH);}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00029}00029\ \ \ \ \ \textcolor{keywordtype}{double}\ R\ =\ \mbox{\hyperlink{classSimulacion_a3660e6f6a103c08ddcbb409797d11e40}{par\_}}.\mbox{\hyperlink{structParametros_a0d7b53465e4018c2e726ed941a8a45d5}{R}};}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00030}00030\ \ \ \ \ \textcolor{keywordflow}{if}(minCell\ <\ 2.2*R)\{}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00031}00031\ \ \ \ \ \ \ \ \ std::cerr\ <<\ \textcolor{stringliteral}{"{}Advertencia:\ celdas\ muy\ pequeñas\ para\ R="{}}\ <<\ R\ <<\ \textcolor{stringliteral}{"{}.\ Ajustando...\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00032}00032\ \ \ \ \ \ \ \ \ R\ =\ 0.45*minCell;}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00033}00033\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00034}00034\ }
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00035}00035\ \ \ \ \ \textcolor{keywordtype}{double}\ marginX\ =\ std::max(0.0,\ 0.5*cellW\ -\/\ R);}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00036}00036\ \ \ \ \ \textcolor{keywordtype}{double}\ marginY\ =\ std::max(0.0,\ 0.5*cellH\ -\/\ R);}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00037}00037\ }
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00038}00038\ \ \ \ \ std::uniform\_real\_distribution<double>\ jitterX(-\/0.6*marginX,\ 0.6*marginX);}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00039}00039\ \ \ \ \ std::uniform\_real\_distribution<double>\ jitterY(-\/0.6*marginY,\ 0.6*marginY);}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00040}00040\ }
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00041}00041\ \ \ \ \ \textcolor{keywordflow}{for}(\textcolor{keywordtype}{int}\ k=0;\ k<\mbox{\hyperlink{classSimulacion_a3660e6f6a103c08ddcbb409797d11e40}{par\_}}.\mbox{\hyperlink{structParametros_a483cff2f8801ea4ab7bfff9e12923a1a}{N}};\ ++k)\{}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00042}00042\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ r\ =\ k\ /\ cols;}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00043}00043\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ c\ =\ k\ \%\ cols;}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00044}00044\ }
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00045}00045\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ cx\ =\ (c\ +\ 0.5)\ *\ cellW;}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00046}00046\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ cy\ =\ (r\ +\ 0.5)\ *\ cellH;}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00047}00047\ }
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00048}00048\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ x0\ =\ std::min(std::max(cx\ +\ jitterX(gen),\ R),\ \mbox{\hyperlink{classSimulacion_a3660e6f6a103c08ddcbb409797d11e40}{par\_}}.\mbox{\hyperlink{structParametros_a78dbf97e441e3b8fa1a5d523d49644ac}{W}}\ -\/\ R);}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00049}00049\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ y0\ =\ std::min(std::max(cy\ +\ jitterY(gen),\ R),\ \mbox{\hyperlink{classSimulacion_a3660e6f6a103c08ddcbb409797d11e40}{par\_}}.\mbox{\hyperlink{structParametros_a3e59eebc900ecf5813f1a03291c8d244}{H}}\ -\/\ R);}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00050}00050\ }
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00051}00051\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ ang\ =\ rand\_angle();}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00052}00052\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ v\ \ \ =\ rand\_speed();}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00053}00053\ }
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00054}00054\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classSimulacion_a7b9725d36f18b6f828217a450b856685}{P\_}}[k].Inicie(x0,\ y0,\ v*std::cos(ang),\ v*std::sin(ang),\ \mbox{\hyperlink{classSimulacion_a3660e6f6a103c08ddcbb409797d11e40}{par\_}}.\mbox{\hyperlink{structParametros_a06de02576f660ddff3db43f6e3837970}{m}},\ R);}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00055}00055\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00056}00056\ \}}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00057}00057\ }
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00058}\mbox{\hyperlink{classSimulacion_a3a29b0cd41db3a0c0703fa0a1190db6d}{00058}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSimulacion_a3a29b0cd41db3a0c0703fa0a1190db6d}{Simulacion::Ejecutar}}()\{}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00059}00059\ \ \ \ \ std::ofstream\ fout(\textcolor{stringliteral}{"{}results/trayectorias.dat"{}});}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00060}00060\ \ \ \ \ \textcolor{keywordflow}{if}(!fout)\{}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00061}00061\ \ \ \ \ \ \ \ \ std::cerr\ <<\ \textcolor{stringliteral}{"{}No\ se\ pudo\ abrir\ results/trayectorias.dat\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00062}00062\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00063}00063\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00064}00064\ }
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00065}00065\ \ \ \ \ fout\ <<\ std::fixed\ <<\ std::setprecision(6);}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00066}00066\ \ \ \ \ fout\ <<\ \textcolor{stringliteral}{"{}\#\ paso\(\backslash\)tt"{}};}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00067}00067\ \ \ \ \ \textcolor{keywordflow}{for}(\textcolor{keywordtype}{int}\ k=1;\ k<=\mbox{\hyperlink{classSimulacion_a3660e6f6a103c08ddcbb409797d11e40}{par\_}}.\mbox{\hyperlink{structParametros_a483cff2f8801ea4ab7bfff9e12923a1a}{N}};\ ++k)\ fout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)tx"{}}\ <<\ k\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)ty"{}}\ <<\ k;}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00068}00068\ \ \ \ \ fout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00069}00069\ }
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00070}00070\ \ \ \ \ \textcolor{keywordtype}{int}\ paso\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00071}00071\ \ \ \ \ \textcolor{keywordflow}{for}(\textcolor{keywordtype}{double}\ t=0;\ t<=\mbox{\hyperlink{classSimulacion_a3660e6f6a103c08ddcbb409797d11e40}{par\_}}.\mbox{\hyperlink{structParametros_ae8318b117ac14374370d171d32010354}{T}};\ t+=\mbox{\hyperlink{classSimulacion_a3660e6f6a103c08ddcbb409797d11e40}{par\_}}.\mbox{\hyperlink{structParametros_afcf696aa0ec2a8cbe13fbc7bba03476e}{dt}},\ ++paso)\{}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00072}00072\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}(\textcolor{keyword}{auto}\ \&p\ :\ \mbox{\hyperlink{classSimulacion_a7b9725d36f18b6f828217a450b856685}{P\_}})\ p.Muevase(\mbox{\hyperlink{classSimulacion_a3660e6f6a103c08ddcbb409797d11e40}{par\_}}.\mbox{\hyperlink{structParametros_afcf696aa0ec2a8cbe13fbc7bba03476e}{dt}});}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00073}00073\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}(\textcolor{keyword}{auto}\ \&p\ :\ \mbox{\hyperlink{classSimulacion_a7b9725d36f18b6f828217a450b856685}{P\_}})\ p.ReboteParedes(\mbox{\hyperlink{classSimulacion_a3660e6f6a103c08ddcbb409797d11e40}{par\_}}.\mbox{\hyperlink{structParametros_a78dbf97e441e3b8fa1a5d523d49644ac}{W}},\ \mbox{\hyperlink{classSimulacion_a3660e6f6a103c08ddcbb409797d11e40}{par\_}}.\mbox{\hyperlink{structParametros_a3e59eebc900ecf5813f1a03291c8d244}{H}});}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00074}00074\ }
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00075}00075\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}(\textcolor{keywordtype}{int}\ i=0;\ i<\mbox{\hyperlink{classSimulacion_a3660e6f6a103c08ddcbb409797d11e40}{par\_}}.\mbox{\hyperlink{structParametros_a483cff2f8801ea4ab7bfff9e12923a1a}{N}};\ ++i)}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00076}00076\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}(\textcolor{keywordtype}{int}\ j=i+1;\ j<\mbox{\hyperlink{classSimulacion_a3660e6f6a103c08ddcbb409797d11e40}{par\_}}.\mbox{\hyperlink{structParametros_a483cff2f8801ea4ab7bfff9e12923a1a}{N}};\ ++j)}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00077}00077\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{particula_8cpp_acf654102954b57265bd1cc9453c543ee}{Colision}}(\mbox{\hyperlink{classSimulacion_a7b9725d36f18b6f828217a450b856685}{P\_}}[i],\ \mbox{\hyperlink{classSimulacion_a7b9725d36f18b6f828217a450b856685}{P\_}}[j]);}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00078}00078\ }
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00079}00079\ \ \ \ \ \ \ \ \ fout\ <<\ paso\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)t"{}}\ <<\ t;}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00080}00080\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}(\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\ \&p\ :\ \mbox{\hyperlink{classSimulacion_a7b9725d36f18b6f828217a450b856685}{P\_}})\ fout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)t"{}}\ <<\ p.x\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)t"{}}\ <<\ p.y;}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00081}00081\ \ \ \ \ \ \ \ \ fout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00082}00082\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00083}00083\ }
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00084}00084\ \ \ \ \ fout.close();}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00085}00085\ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}results/trayectorias.dat\ creado\ con\ exito\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00086}00086\ \}}
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00087}00087\ }
+\DoxyCodeLine{\Hypertarget{simulacion_8cpp_source_l00088}00088\ }
+
+\end{DoxyCode}

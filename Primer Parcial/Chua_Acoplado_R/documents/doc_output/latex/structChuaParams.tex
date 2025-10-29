@@ -1,0 +1,153 @@
+\doxysection{Chua\+Params Struct Reference}
+\hypertarget{structChuaParams}{}\label{structChuaParams}\index{ChuaParams@{ChuaParams}}
+
+
+{\ttfamily \#include $<$chua.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+Vec3 \mbox{\hyperlink{structChuaParams_a824caf6e392712787f655a1e204e4089}{deriv}} (double t, const Vec3 \&y) const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+double \mbox{\hyperlink{structChuaParams_abb007ed8f23506f4c325feb315353718}{C1}}
+\item 
+double \mbox{\hyperlink{structChuaParams_ae12d890ac314799d2f95ba6a494f145b}{C2}}
+\item 
+double \mbox{\hyperlink{structChuaParams_a2c651663320d7a218740ca5fe338da0b}{L}}
+\item 
+double \mbox{\hyperlink{structChuaParams_aa8e528d22e1cebbde3b5e90d613962ea}{R}}
+\item 
+double \mbox{\hyperlink{structChuaParams_afb84e74b3a4433125b671f2f42750d57}{m0}}
+\item 
+double \mbox{\hyperlink{structChuaParams_ab7a903be9bc3be108f7693c3d48d6452}{m1}}
+\item 
+double \mbox{\hyperlink{structChuaParams_aafd4439289fb37b9740a47ae3890464a}{Bp}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \mbox{\hyperlink{main_8cpp_source_l00015}{15}} of file \mbox{\hyperlink{main_8cpp_source}{main.\+cpp}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{structChuaParams_a824caf6e392712787f655a1e204e4089}\label{structChuaParams_a824caf6e392712787f655a1e204e4089} 
+\index{ChuaParams@{ChuaParams}!deriv@{deriv}}
+\index{deriv@{deriv}!ChuaParams@{ChuaParams}}
+\doxysubsubsection{\texorpdfstring{deriv()}{deriv()}}
+{\footnotesize\ttfamily Vec3 Chua\+Params\+::deriv (\begin{DoxyParamCaption}\item[{double}]{t,  }\item[{const Vec3 \&}]{y }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line \mbox{\hyperlink{chua_8h_source_l00018}{18}} of file \mbox{\hyperlink{chua_8h_source}{chua.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00018\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00019\ \ \ \ \ \ \ \ \ (void)t;\ \textcolor{comment}{//\ no\ explícitamente\ dependiente\ de\ t}}
+\DoxyCodeLine{00020\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ v1\ =\ y.x,\ v2\ =\ y.y,\ iL\ =\ y.z;}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ \mbox{\hyperlink{main_8cpp_a4e2936a8f65cfeeec88c7598d6ae61a7}{g}}\ =\ [\&](\textcolor{keywordtype}{double}\ v)\{}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{structChuaParams_ab7a903be9bc3be108f7693c3d48d6452}{m1}}*v\ +\ 0.5*(\mbox{\hyperlink{structChuaParams_afb84e74b3a4433125b671f2f42750d57}{m0}}\ -\/\ \mbox{\hyperlink{structChuaParams_ab7a903be9bc3be108f7693c3d48d6452}{m1}})*(\ std::fabs(v\ +\ \mbox{\hyperlink{structChuaParams_aafd4439289fb37b9740a47ae3890464a}{Bp}})\ -\/\ std::fabs(v\ -\/\ \mbox{\hyperlink{structChuaParams_aafd4439289fb37b9740a47ae3890464a}{Bp}})\ );}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ dv1\ =\ (\ (v2\ -\/\ v1)/\mbox{\hyperlink{structChuaParams_aa8e528d22e1cebbde3b5e90d613962ea}{R}}\ -\/\ \mbox{\hyperlink{main_8cpp_a4e2936a8f65cfeeec88c7598d6ae61a7}{g}}(v1)\ )\ /\ \mbox{\hyperlink{structChuaParams_abb007ed8f23506f4c325feb315353718}{C1}};}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ dv2\ =\ (\ (v1\ -\/\ v2)/\mbox{\hyperlink{structChuaParams_aa8e528d22e1cebbde3b5e90d613962ea}{R}}\ +\ iL\ \ \ )\ /\ \mbox{\hyperlink{structChuaParams_ae12d890ac314799d2f95ba6a494f145b}{C2}};}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ diL\ =\ (\ -\/v2\ )\ /\ \mbox{\hyperlink{structChuaParams_a2c651663320d7a218740ca5fe338da0b}{L}};}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ Vec3\{\ dv1,\ dv2,\ diL\ \};}
+\DoxyCodeLine{00031\ \ \ \ \ \}}
+
+\end{DoxyCode}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=253pt]{structChuaParams_a824caf6e392712787f655a1e204e4089_cgraph}
+\end{center}
+\end{figure}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structChuaParams_aafd4439289fb37b9740a47ae3890464a}\label{structChuaParams_aafd4439289fb37b9740a47ae3890464a} 
+\index{ChuaParams@{ChuaParams}!Bp@{Bp}}
+\index{Bp@{Bp}!ChuaParams@{ChuaParams}}
+\doxysubsubsection{\texorpdfstring{Bp}{Bp}}
+{\footnotesize\ttfamily double Chua\+Params\+::\+Bp}
+
+
+
+Definition at line \mbox{\hyperlink{main_8cpp_source_l00017}{17}} of file \mbox{\hyperlink{main_8cpp_source}{main.\+cpp}}.
+
+\Hypertarget{structChuaParams_abb007ed8f23506f4c325feb315353718}\label{structChuaParams_abb007ed8f23506f4c325feb315353718} 
+\index{ChuaParams@{ChuaParams}!C1@{C1}}
+\index{C1@{C1}!ChuaParams@{ChuaParams}}
+\doxysubsubsection{\texorpdfstring{C1}{C1}}
+{\footnotesize\ttfamily double Chua\+Params\+::\+C1}
+
+
+
+Definition at line \mbox{\hyperlink{main_8cpp_source_l00016}{16}} of file \mbox{\hyperlink{main_8cpp_source}{main.\+cpp}}.
+
+\Hypertarget{structChuaParams_ae12d890ac314799d2f95ba6a494f145b}\label{structChuaParams_ae12d890ac314799d2f95ba6a494f145b} 
+\index{ChuaParams@{ChuaParams}!C2@{C2}}
+\index{C2@{C2}!ChuaParams@{ChuaParams}}
+\doxysubsubsection{\texorpdfstring{C2}{C2}}
+{\footnotesize\ttfamily double Chua\+Params\+::\+C2}
+
+
+
+Definition at line \mbox{\hyperlink{main_8cpp_source_l00016}{16}} of file \mbox{\hyperlink{main_8cpp_source}{main.\+cpp}}.
+
+\Hypertarget{structChuaParams_a2c651663320d7a218740ca5fe338da0b}\label{structChuaParams_a2c651663320d7a218740ca5fe338da0b} 
+\index{ChuaParams@{ChuaParams}!L@{L}}
+\index{L@{L}!ChuaParams@{ChuaParams}}
+\doxysubsubsection{\texorpdfstring{L}{L}}
+{\footnotesize\ttfamily double Chua\+Params\+::L}
+
+
+
+Definition at line \mbox{\hyperlink{main_8cpp_source_l00016}{16}} of file \mbox{\hyperlink{main_8cpp_source}{main.\+cpp}}.
+
+\Hypertarget{structChuaParams_afb84e74b3a4433125b671f2f42750d57}\label{structChuaParams_afb84e74b3a4433125b671f2f42750d57} 
+\index{ChuaParams@{ChuaParams}!m0@{m0}}
+\index{m0@{m0}!ChuaParams@{ChuaParams}}
+\doxysubsubsection{\texorpdfstring{m0}{m0}}
+{\footnotesize\ttfamily double Chua\+Params\+::m0}
+
+
+
+Definition at line \mbox{\hyperlink{main_8cpp_source_l00017}{17}} of file \mbox{\hyperlink{main_8cpp_source}{main.\+cpp}}.
+
+\Hypertarget{structChuaParams_ab7a903be9bc3be108f7693c3d48d6452}\label{structChuaParams_ab7a903be9bc3be108f7693c3d48d6452} 
+\index{ChuaParams@{ChuaParams}!m1@{m1}}
+\index{m1@{m1}!ChuaParams@{ChuaParams}}
+\doxysubsubsection{\texorpdfstring{m1}{m1}}
+{\footnotesize\ttfamily double Chua\+Params\+::m1}
+
+
+
+Definition at line \mbox{\hyperlink{main_8cpp_source_l00017}{17}} of file \mbox{\hyperlink{main_8cpp_source}{main.\+cpp}}.
+
+\Hypertarget{structChuaParams_aa8e528d22e1cebbde3b5e90d613962ea}\label{structChuaParams_aa8e528d22e1cebbde3b5e90d613962ea} 
+\index{ChuaParams@{ChuaParams}!R@{R}}
+\index{R@{R}!ChuaParams@{ChuaParams}}
+\doxysubsubsection{\texorpdfstring{R}{R}}
+{\footnotesize\ttfamily double Chua\+Params\+::R}
+
+
+
+Definition at line \mbox{\hyperlink{main_8cpp_source_l00016}{16}} of file \mbox{\hyperlink{main_8cpp_source}{main.\+cpp}}.
+
+
+
+The documentation for this struct was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{main_8cpp}{main.\+cpp}}\item 
+\mbox{\hyperlink{chua_8h}{chua.\+h}}\end{DoxyCompactItemize}

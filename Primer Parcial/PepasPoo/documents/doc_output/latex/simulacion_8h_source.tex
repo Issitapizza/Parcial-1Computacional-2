@@ -1,0 +1,41 @@
+\doxysection{simulacion.\+h}
+\hypertarget{simulacion_8h_source}{}\label{simulacion_8h_source}\mbox{\hyperlink{simulacion_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00001}00001\ \textcolor{comment}{//\ simulacion.h}}
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00002}00002\ }
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00003}00003\ \textcolor{preprocessor}{\#ifndef\ SIMULACION\_H}}
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00004}00004\ \textcolor{preprocessor}{\#define\ SIMULACION\_H}}
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00005}00005\ }
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{particula_8h}{particula.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00007}00007\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00008}00008\ }
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00009}\mbox{\hyperlink{structParametros}{00009}}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structParametros}{Parametros}}\ \{}
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00010}\mbox{\hyperlink{structParametros_a3e59eebc900ecf5813f1a03291c8d244}{00010}}\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structParametros_a78dbf97e441e3b8fa1a5d523d49644ac}{W}},\ \mbox{\hyperlink{structParametros_a3e59eebc900ecf5813f1a03291c8d244}{H}};}
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00011}\mbox{\hyperlink{structParametros_a483cff2f8801ea4ab7bfff9e12923a1a}{00011}}\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structParametros_a483cff2f8801ea4ab7bfff9e12923a1a}{N}};}
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00012}\mbox{\hyperlink{structParametros_afcf696aa0ec2a8cbe13fbc7bba03476e}{00012}}\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structParametros_a0d7b53465e4018c2e726ed941a8a45d5}{R}},\ \mbox{\hyperlink{structParametros_a06de02576f660ddff3db43f6e3837970}{m}},\ \mbox{\hyperlink{structParametros_afcf696aa0ec2a8cbe13fbc7bba03476e}{dt}},\ \mbox{\hyperlink{structParametros_ae8318b117ac14374370d171d32010354}{T}},\ \mbox{\hyperlink{structParametros_a8003bc9c9e5ffb1cccbbbf06ca016120}{vmin}},\ \mbox{\hyperlink{structParametros_af5c3609ed03b87e4447d8ddbbb767bfc}{vmax}};}
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00013}00013\ \};}
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00014}00014\ }
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00015}00015\ \textcolor{comment}{//\ Clase\ que\ encapsula\ el\ vector\ de\ partículas\ y\ los\ parámetros,}}
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00016}00016\ \textcolor{comment}{//\ pero\ conserva\ exactamente\ la\ misma\ lógica\ y\ formato\ de\ salida.}}
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00017}\mbox{\hyperlink{classSimulacion}{00017}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classSimulacion}{Simulacion}}\ \{}
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00018}00018\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00019}00019\ \ \ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{classSimulacion}{Simulacion}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structParametros}{Parametros}}\&\ par);}
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00020}00020\ }
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00021}00021\ \ \ \ \ \textcolor{comment}{//\ Inicializa\ las\ partículas\ (idéntico\ a\ la\ función\ libre\ original)}}
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00022}00022\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSimulacion_ad88be837d65b813ac97f43e2b2ffae03}{InicializarParticulas}}();}
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00024}00024\ \ \ \ \ \textcolor{comment}{//\ Ejecuta\ la\ simulación\ y\ escribe\ el\ archivo\ de\ trayectorias}}
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00025}00025\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSimulacion_a3a29b0cd41db3a0c0703fa0a1190db6d}{Ejecutar}}();}
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00026}00026\ }
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00027}00027\ \ \ \ \ \textcolor{comment}{//\ Acceso\ (por\ si\ lo\ necesitas)}}
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00028}\mbox{\hyperlink{classSimulacion_a15d7936964fc03e452341145694a4f99}{00028}}\ \ \ \ \ \textcolor{keyword}{const}\ std::vector<Cuerpo>\&\ \mbox{\hyperlink{classSimulacion_a15d7936964fc03e452341145694a4f99}{Particulas}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classSimulacion_a7b9725d36f18b6f828217a450b856685}{P\_}};\ \}}
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00029}\mbox{\hyperlink{classSimulacion_a4869c26c2554b3346ddb23ca3861d5da}{00029}}\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structParametros}{Parametros}}\&\ \mbox{\hyperlink{classSimulacion_a4869c26c2554b3346ddb23ca3861d5da}{Par}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classSimulacion_a3660e6f6a103c08ddcbb409797d11e40}{par\_}};\ \}}
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00031}00031\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00032}\mbox{\hyperlink{classSimulacion_a3660e6f6a103c08ddcbb409797d11e40}{00032}}\ \ \ \ \ \mbox{\hyperlink{structParametros}{Parametros}}\ \mbox{\hyperlink{classSimulacion_a3660e6f6a103c08ddcbb409797d11e40}{par\_}};}
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00033}\mbox{\hyperlink{classSimulacion_a7b9725d36f18b6f828217a450b856685}{00033}}\ \ \ \ \ std::vector<Cuerpo>\ \mbox{\hyperlink{classSimulacion_a7b9725d36f18b6f828217a450b856685}{P\_}};}
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00034}00034\ \};}
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00035}00035\ }
+\DoxyCodeLine{\Hypertarget{simulacion_8h_source_l00036}00036\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

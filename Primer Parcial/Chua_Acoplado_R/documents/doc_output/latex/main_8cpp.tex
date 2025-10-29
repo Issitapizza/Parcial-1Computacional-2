@@ -1,0 +1,156 @@
+\doxysection{main.\+cpp File Reference}
+\hypertarget{main_8cpp}{}\label{main_8cpp}\index{main.cpp@{main.cpp}}
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$fstream$>$}\newline
+{\ttfamily \#include $<$cmath$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$filesystem$>$}\newline
+{\ttfamily \#include $<$functional$>$}\newline
+{\ttfamily \#include "{}vec6.\+h"{}}\newline
+{\ttfamily \#include "{}rk4\+\_\+6d.\+h"{}}\newline
+Include dependency graph for main.\+cpp\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{main_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structChuaParams}{Chua\+Params}}
+\item 
+struct \mbox{\hyperlink{structCoupledChua}{Coupled\+Chua}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+double \mbox{\hyperlink{main_8cpp_a4e2936a8f65cfeeec88c7598d6ae61a7}{g}} (double v, double m0, double m1, double Bp)
+\item 
+int \mbox{\hyperlink{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}{main}} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{main_8cpp_a4e2936a8f65cfeeec88c7598d6ae61a7}\label{main_8cpp_a4e2936a8f65cfeeec88c7598d6ae61a7} 
+\index{main.cpp@{main.cpp}!g@{g}}
+\index{g@{g}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{g()}{g()}}
+{\footnotesize\ttfamily double g (\begin{DoxyParamCaption}\item[{double}]{v,  }\item[{double}]{m0,  }\item[{double}]{m1,  }\item[{double}]{Bp }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{main_8cpp_source_l00021}{21}} of file \mbox{\hyperlink{main_8cpp_source}{main.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00021\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordflow}{return}\ m1\ *\ v\ +\ 0.5\ *\ (m0\ -\/\ m1)\ *\ (std::fabs(v\ +\ Bp)\ -\/\ std::fabs(v\ -\/\ Bp));}
+\DoxyCodeLine{00023\ \}}
+
+\end{DoxyCode}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=257pt]{main_8cpp_a4e2936a8f65cfeeec88c7598d6ae61a7_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}\label{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4} 
+\index{main.cpp@{main.cpp}!main@{main}}
+\index{main@{main}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily int main (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{main_8cpp_source_l00055}{55}} of file \mbox{\hyperlink{main_8cpp_source}{main.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{comment}{//\ =============================}}
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{comment}{//\ Solicitud\ de\ parámetros\ por\ consola}}
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{comment}{//\ =============================}}
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{keywordtype}{double}\ Rc,\ dt,\ t0,\ tf;}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}Ingrese\ el\ valor\ de\ la\ resistencia\ de\ acople\ R\ (Ohms):\ "{}};}
+\DoxyCodeLine{00062\ \ \ \ \ std::cin\ >>\ Rc;}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}Ingrese\ el\ paso\ temporal\ dt\ (s):\ "{}};}
+\DoxyCodeLine{00065\ \ \ \ \ std::cin\ >>\ dt;}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}Ingrese\ el\ tiempo\ inicial\ t0\ (s):\ "{}};}
+\DoxyCodeLine{00068\ \ \ \ \ std::cin\ >>\ t0;}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}Ingrese\ el\ tiempo\ final\ tf\ (s):\ "{}};}
+\DoxyCodeLine{00071\ \ \ \ \ std::cin\ >>\ tf;}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{comment}{//\ =============================}}
+\DoxyCodeLine{00074\ \ \ \ \ \textcolor{comment}{//\ Parámetros\ típicos\ del\ oscilador\ de\ Chua}}
+\DoxyCodeLine{00075\ \ \ \ \ \textcolor{comment}{//\ =============================}}
+\DoxyCodeLine{00076\ \ \ \ \ \mbox{\hyperlink{structChuaParams}{ChuaParams}}\ params\{10e-\/9,\ 100e-\/9,\ 18e-\/3,\ 1600.0,\ -\/0.8e-\/3,\ -\/0.5e-\/3,\ 1.0\};}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{comment}{//\ Crear\ el\ sistema\ con\ el\ Rc\ ingresado}}
+\DoxyCodeLine{00079\ \ \ \ \ \mbox{\hyperlink{structCoupledChua}{CoupledChua}}\ system\{params,\ Rc\};}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{comment}{//\ =============================}}
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{comment}{//\ Condiciones\ iniciales}}
+\DoxyCodeLine{00083\ \ \ \ \ \textcolor{comment}{//\ =============================}}
+\DoxyCodeLine{00084\ \ \ \ \ \mbox{\hyperlink{structVec6}{Vec6}}\ y\{0.1,\ 0.0,\ 0.0,\ \ \textcolor{comment}{//\ Oscilador\ A}}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \ \ \ 0.2,\ 0.1,\ 0.0\};\ \textcolor{comment}{//\ Oscilador\ B}}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00087\ \ \ \ \ \textcolor{comment}{//\ =============================}}
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{comment}{//\ Preparar\ archivos\ de\ salida}}
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{comment}{//\ =============================}}
+\DoxyCodeLine{00090\ \ \ \ \ std::filesystem::create\_directories(\textcolor{stringliteral}{"{}results"{}});}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \ \ \ \ std::ofstream\ oscA(\textcolor{stringliteral}{"{}results/chua\_A.dat"{}});}
+\DoxyCodeLine{00093\ \ \ \ \ std::ofstream\ oscB(\textcolor{stringliteral}{"{}results/chua\_B.dat"{}});}
+\DoxyCodeLine{00094\ \ \ \ \ std::ofstream\ sync1(\textcolor{stringliteral}{"{}results/chua\_sync1.dat"{}});}
+\DoxyCodeLine{00095\ \ \ \ \ std::ofstream\ sync2(\textcolor{stringliteral}{"{}results/chua\_sync2.dat"{}});}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00097\ \ \ \ \ oscA\ <<\ \textcolor{stringliteral}{"{}\#\ t\ v1a\ v2a\ iLa\(\backslash\)n"{}};}
+\DoxyCodeLine{00098\ \ \ \ \ oscB\ <<\ \textcolor{stringliteral}{"{}\#\ t\ v1b\ v2b\ iLb\(\backslash\)n"{}};}
+\DoxyCodeLine{00099\ \ \ \ \ sync1\ <<\ \textcolor{stringliteral}{"{}\#\ v2a\ v2b\(\backslash\)n"{}};}
+\DoxyCodeLine{00100\ \ \ \ \ sync2\ <<\ \textcolor{stringliteral}{"{}\#\ v1a\ v1b\(\backslash\)n"{}};}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00102\ \ \ \ \ \textcolor{comment}{//\ =============================}}
+\DoxyCodeLine{00103\ \ \ \ \ \textcolor{comment}{//\ Bucle\ de\ integración}}
+\DoxyCodeLine{00104\ \ \ \ \ \textcolor{comment}{//\ =============================}}
+\DoxyCodeLine{00105\ \ \ \ \ \textcolor{keywordtype}{int}\ steps\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}((tf\ -\/\ t0)\ /\ dt);}
+\DoxyCodeLine{00106\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ steps;\ i++)\ \{}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ t\ =\ t0\ +\ i\ *\ dt;}
+\DoxyCodeLine{00108\ }
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (i\ \%\ 50\ ==\ 0)\ \{}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \ \ \ \ oscA\ <<\ t\ <<\ \textcolor{stringliteral}{"{}\ "{}}\ <<\ y.x1\ <<\ \textcolor{stringliteral}{"{}\ "{}}\ <<\ y.x2\ <<\ \textcolor{stringliteral}{"{}\ "{}}\ <<\ y.x3\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ \ \ \ \ oscB\ <<\ t\ <<\ \textcolor{stringliteral}{"{}\ "{}}\ <<\ y.x4\ <<\ \textcolor{stringliteral}{"{}\ "{}}\ <<\ y.x5\ <<\ \textcolor{stringliteral}{"{}\ "{}}\ <<\ y.x6\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ \ \ \ \ sync1\ <<\ y.x2\ <<\ \textcolor{stringliteral}{"{}\ "{}}\ <<\ y.x5\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};\ \textcolor{comment}{//\ comparar\ v2a\ vs\ v2b}}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \ \ \ \ sync2\ <<\ y.x1\ <<\ \textcolor{stringliteral}{"{}\ "{}}\ <<\ y.x4\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};\ \textcolor{comment}{//\ comparar\ v1a\ vs\ v1b}}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ y\ =\ \mbox{\hyperlink{classRK4__6D_a0ea0c83250dfe6cfc24d0f2e7ac208ec}{RK4\_6D::step}}([\&](\textcolor{keywordtype}{double}\ tt,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structVec6}{Vec6}}\&\ Y)\ \{\ \textcolor{keywordflow}{return}\ system.deriv(tt,\ Y);\ \},}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ t,\ y,\ dt);}
+\DoxyCodeLine{00118\ \ \ \ \ \}}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00120\ \ \ \ \ \textcolor{comment}{//\ =============================}}
+\DoxyCodeLine{00121\ \ \ \ \ \textcolor{comment}{//\ Mensaje\ final}}
+\DoxyCodeLine{00122\ \ \ \ \ \textcolor{comment}{//\ =============================}}
+\DoxyCodeLine{00123\ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)nSimulación\ de\ dos\ osciladores\ acoplados\ finalizada.\(\backslash\)n"{}};}
+\DoxyCodeLine{00124\ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}Resistencia\ de\ acoplamiento\ usada:\ "{}}\ <<\ Rc\ <<\ \textcolor{stringliteral}{"{}\ Ohms\(\backslash\)n"{}};}
+\DoxyCodeLine{00125\ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}Datos\ guardados\ en\ la\ carpeta\ 'results'.\(\backslash\)n"{}};}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00127\ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{00128\ \}}
+
+\end{DoxyCode}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=239pt]{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4_cgraph}
+\end{center}
+\end{figure}

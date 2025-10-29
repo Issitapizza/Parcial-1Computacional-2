@@ -1,0 +1,133 @@
+\doxysection{main.\+cpp}
+\hypertarget{main_8cpp_source}{}\label{main_8cpp_source}\mbox{\hyperlink{main_8cpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00001}00001\ \textcolor{comment}{//\ Chua\_Acoplado\_R/src/main.cpp}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00002}00002\ }
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00003}00003\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <fstream>}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <cmath>}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00007}00007\ \textcolor{preprocessor}{\#include\ <filesystem>}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00008}00008\ \textcolor{preprocessor}{\#include\ <functional>}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00009}00009\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{vec6_8h}{vec6.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00010}00010\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{rk4__6d_8h}{rk4\_6d.h}}"{}}\ \ \textcolor{comment}{//\ RK4\ genérico\ para\ 6\ variables}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00011}00011\ }
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00012}00012\ \textcolor{comment}{//\ =============================}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00013}00013\ \textcolor{comment}{//\ Parámetros\ de\ un\ oscilador\ de\ Chua}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00014}00014\ \textcolor{comment}{//\ =============================}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00015}\mbox{\hyperlink{structChuaParams}{00015}}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structChuaParams}{ChuaParams}}\ \{}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00016}\mbox{\hyperlink{structChuaParams_abb007ed8f23506f4c325feb315353718}{00016}}\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structChuaParams_abb007ed8f23506f4c325feb315353718}{C1}},\ \mbox{\hyperlink{structChuaParams_ae12d890ac314799d2f95ba6a494f145b}{C2}},\ \mbox{\hyperlink{structChuaParams_a2c651663320d7a218740ca5fe338da0b}{L}},\ \mbox{\hyperlink{structChuaParams_aa8e528d22e1cebbde3b5e90d613962ea}{R}};}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00017}\mbox{\hyperlink{structChuaParams_aafd4439289fb37b9740a47ae3890464a}{00017}}\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structChuaParams_afb84e74b3a4433125b671f2f42750d57}{m0}},\ \mbox{\hyperlink{structChuaParams_ab7a903be9bc3be108f7693c3d48d6452}{m1}},\ \mbox{\hyperlink{structChuaParams_aafd4439289fb37b9740a47ae3890464a}{Bp}};}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00018}00018\ \};}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00019}00019\ }
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00020}00020\ \textcolor{comment}{//\ No\ linealidad\ g(v1)}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00021}\mbox{\hyperlink{main_8cpp_a4e2936a8f65cfeeec88c7598d6ae61a7}{00021}}\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{main_8cpp_a4e2936a8f65cfeeec88c7598d6ae61a7}{g}}(\textcolor{keywordtype}{double}\ v,\ \textcolor{keywordtype}{double}\ m0,\ \textcolor{keywordtype}{double}\ m1,\ \textcolor{keywordtype}{double}\ Bp)\ \{}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00022}00022\ \ \ \ \ \textcolor{keywordflow}{return}\ m1\ *\ v\ +\ 0.5\ *\ (m0\ -\/\ m1)\ *\ (std::fabs(v\ +\ Bp)\ -\/\ std::fabs(v\ -\/\ Bp));}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00023}00023\ \}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00025}00025\ \textcolor{comment}{//\ =============================}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00026}00026\ \textcolor{comment}{//\ Dos\ osciladores\ acoplados}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00027}00027\ \textcolor{comment}{//\ Estado:\ (v1a,\ v2a,\ iLa,\ v1b,\ v2b,\ iLb)}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00028}00028\ \textcolor{comment}{//\ =============================}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00029}\mbox{\hyperlink{structCoupledChua}{00029}}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structCoupledChua}{CoupledChua}}\ \{}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00030}\mbox{\hyperlink{structCoupledChua_a27d4161e7b85618a8e2dae896bb51917}{00030}}\ \ \ \ \ \mbox{\hyperlink{structChuaParams}{ChuaParams}}\ \mbox{\hyperlink{structCoupledChua_a27d4161e7b85618a8e2dae896bb51917}{p}};}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00031}\mbox{\hyperlink{structCoupledChua_ae8536baa51b22c95878cb59f08aa8bc0}{00031}}\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structCoupledChua_ae8536baa51b22c95878cb59f08aa8bc0}{Rc}};\ \textcolor{comment}{//\ resistencia\ de\ acoplamiento}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00032}00032\ }
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00033}\mbox{\hyperlink{structCoupledChua_ac512182fffd0dff84911a042867f7c83}{00033}}\ \ \ \ \ \mbox{\hyperlink{structVec6}{Vec6}}\ \mbox{\hyperlink{structCoupledChua_ac512182fffd0dff84911a042867f7c83}{deriv}}(\textcolor{keywordtype}{double}\ t,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structVec6}{Vec6}}\&\ y)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00034}00034\ \ \ \ \ \ \ \ \ (void)t;}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00035}00035\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ v1a\ =\ y.\mbox{\hyperlink{structVec6_afd91122a5947265f84fb75fa756a9db2}{x1}},\ v2a\ =\ y.\mbox{\hyperlink{structVec6_a9a99739f629ad3fcdf0d54dcc7e745d1}{x2}},\ iLa\ =\ y.\mbox{\hyperlink{structVec6_a696b425e9901322680cccd4d62df4b9f}{x3}};}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00036}00036\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ v1b\ =\ y.\mbox{\hyperlink{structVec6_aa20e133b55d5e0841b30e8c115de9c06}{x4}},\ v2b\ =\ y.\mbox{\hyperlink{structVec6_aa735681ba7d28571f648ef88b6d33912}{x5}},\ iLb\ =\ y.\mbox{\hyperlink{structVec6_a6f41540ddc8b559ed90eef3dcb93652a}{x6}};}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00037}00037\ }
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00038}00038\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Oscilador\ A}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00039}00039\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ dv1a\ =\ ((v2a\ -\/\ v1a)\ /\ \mbox{\hyperlink{structCoupledChua_a27d4161e7b85618a8e2dae896bb51917}{p}}.\mbox{\hyperlink{structChuaParams_aa8e528d22e1cebbde3b5e90d613962ea}{R}}\ -\/\ \mbox{\hyperlink{main_8cpp_a4e2936a8f65cfeeec88c7598d6ae61a7}{g}}(v1a,\ \mbox{\hyperlink{structCoupledChua_a27d4161e7b85618a8e2dae896bb51917}{p}}.\mbox{\hyperlink{structChuaParams_afb84e74b3a4433125b671f2f42750d57}{m0}},\ \mbox{\hyperlink{structCoupledChua_a27d4161e7b85618a8e2dae896bb51917}{p}}.\mbox{\hyperlink{structChuaParams_ab7a903be9bc3be108f7693c3d48d6452}{m1}},\ \mbox{\hyperlink{structCoupledChua_a27d4161e7b85618a8e2dae896bb51917}{p}}.\mbox{\hyperlink{structChuaParams_aafd4439289fb37b9740a47ae3890464a}{Bp}}))\ /\ \mbox{\hyperlink{structCoupledChua_a27d4161e7b85618a8e2dae896bb51917}{p}}.\mbox{\hyperlink{structChuaParams_abb007ed8f23506f4c325feb315353718}{C1}};}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00040}00040\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ dv2a\ =\ ((v1a\ -\/\ v2a)\ /\ \mbox{\hyperlink{structCoupledChua_a27d4161e7b85618a8e2dae896bb51917}{p}}.\mbox{\hyperlink{structChuaParams_aa8e528d22e1cebbde3b5e90d613962ea}{R}}\ +\ iLa)\ /\ \mbox{\hyperlink{structCoupledChua_a27d4161e7b85618a8e2dae896bb51917}{p}}.\mbox{\hyperlink{structChuaParams_ae12d890ac314799d2f95ba6a494f145b}{C2}}\ +\ (v2b\ -\/\ v2a)\ /\ (\mbox{\hyperlink{structCoupledChua_ae8536baa51b22c95878cb59f08aa8bc0}{Rc}}\ *\ \mbox{\hyperlink{structCoupledChua_a27d4161e7b85618a8e2dae896bb51917}{p}}.\mbox{\hyperlink{structChuaParams_ae12d890ac314799d2f95ba6a494f145b}{C2}});}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00041}00041\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ diLa\ =\ (-\/v2a)\ /\ \mbox{\hyperlink{structCoupledChua_a27d4161e7b85618a8e2dae896bb51917}{p}}.\mbox{\hyperlink{structChuaParams_a2c651663320d7a218740ca5fe338da0b}{L}};}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00042}00042\ }
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00043}00043\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Oscilador\ B}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00044}00044\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ dv1b\ =\ ((v2b\ -\/\ v1b)\ /\ \mbox{\hyperlink{structCoupledChua_a27d4161e7b85618a8e2dae896bb51917}{p}}.\mbox{\hyperlink{structChuaParams_aa8e528d22e1cebbde3b5e90d613962ea}{R}}\ -\/\ \mbox{\hyperlink{main_8cpp_a4e2936a8f65cfeeec88c7598d6ae61a7}{g}}(v1b,\ \mbox{\hyperlink{structCoupledChua_a27d4161e7b85618a8e2dae896bb51917}{p}}.\mbox{\hyperlink{structChuaParams_afb84e74b3a4433125b671f2f42750d57}{m0}},\ \mbox{\hyperlink{structCoupledChua_a27d4161e7b85618a8e2dae896bb51917}{p}}.\mbox{\hyperlink{structChuaParams_ab7a903be9bc3be108f7693c3d48d6452}{m1}},\ \mbox{\hyperlink{structCoupledChua_a27d4161e7b85618a8e2dae896bb51917}{p}}.\mbox{\hyperlink{structChuaParams_aafd4439289fb37b9740a47ae3890464a}{Bp}}))\ /\ \mbox{\hyperlink{structCoupledChua_a27d4161e7b85618a8e2dae896bb51917}{p}}.\mbox{\hyperlink{structChuaParams_abb007ed8f23506f4c325feb315353718}{C1}};}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00045}00045\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ dv2b\ =\ ((v1b\ -\/\ v2b)\ /\ \mbox{\hyperlink{structCoupledChua_a27d4161e7b85618a8e2dae896bb51917}{p}}.\mbox{\hyperlink{structChuaParams_aa8e528d22e1cebbde3b5e90d613962ea}{R}}\ +\ iLb)\ /\ \mbox{\hyperlink{structCoupledChua_a27d4161e7b85618a8e2dae896bb51917}{p}}.\mbox{\hyperlink{structChuaParams_ae12d890ac314799d2f95ba6a494f145b}{C2}}\ +\ (v2a\ -\/\ v2b)\ /\ (\mbox{\hyperlink{structCoupledChua_ae8536baa51b22c95878cb59f08aa8bc0}{Rc}}\ *\ \mbox{\hyperlink{structCoupledChua_a27d4161e7b85618a8e2dae896bb51917}{p}}.\mbox{\hyperlink{structChuaParams_ae12d890ac314799d2f95ba6a494f145b}{C2}});}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00046}00046\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ diLb\ =\ (-\/v2b)\ /\ \mbox{\hyperlink{structCoupledChua_a27d4161e7b85618a8e2dae896bb51917}{p}}.\mbox{\hyperlink{structChuaParams_a2c651663320d7a218740ca5fe338da0b}{L}};}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00047}00047\ }
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00048}00048\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{structVec6}{Vec6}}\{dv1a,\ dv2a,\ diLa,\ dv1b,\ dv2b,\ diLb\};}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00049}00049\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00050}00050\ \};}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00051}00051\ }
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00052}00052\ \textcolor{comment}{//\ =============================}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00053}00053\ \textcolor{comment}{//\ MAIN}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00054}00054\ \textcolor{comment}{//\ =============================}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00055}\mbox{\hyperlink{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}{00055}}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}{main}}()\ \{}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00056}00056\ \ \ \ \ \textcolor{comment}{//\ =============================}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00057}00057\ \ \ \ \ \textcolor{comment}{//\ Solicitud\ de\ parámetros\ por\ consola}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00058}00058\ \ \ \ \ \textcolor{comment}{//\ =============================}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00059}00059\ \ \ \ \ \textcolor{keywordtype}{double}\ Rc,\ dt,\ t0,\ tf;}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00060}00060\ }
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00061}00061\ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}Ingrese\ el\ valor\ de\ la\ resistencia\ de\ acople\ R\ (Ohms):\ "{}};}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00062}00062\ \ \ \ \ std::cin\ >>\ Rc;}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00063}00063\ }
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00064}00064\ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}Ingrese\ el\ paso\ temporal\ dt\ (s):\ "{}};}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00065}00065\ \ \ \ \ std::cin\ >>\ dt;}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00066}00066\ }
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00067}00067\ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}Ingrese\ el\ tiempo\ inicial\ t0\ (s):\ "{}};}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00068}00068\ \ \ \ \ std::cin\ >>\ t0;}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00069}00069\ }
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00070}00070\ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}Ingrese\ el\ tiempo\ final\ tf\ (s):\ "{}};}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00071}00071\ \ \ \ \ std::cin\ >>\ tf;}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00072}00072\ }
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00073}00073\ \ \ \ \ \textcolor{comment}{//\ =============================}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00074}00074\ \ \ \ \ \textcolor{comment}{//\ Parámetros\ típicos\ del\ oscilador\ de\ Chua}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00075}00075\ \ \ \ \ \textcolor{comment}{//\ =============================}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00076}00076\ \ \ \ \ \mbox{\hyperlink{structChuaParams}{ChuaParams}}\ params\{10e-\/9,\ 100e-\/9,\ 18e-\/3,\ 1600.0,\ -\/0.8e-\/3,\ -\/0.5e-\/3,\ 1.0\};}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00077}00077\ }
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00078}00078\ \ \ \ \ \textcolor{comment}{//\ Crear\ el\ sistema\ con\ el\ Rc\ ingresado}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00079}00079\ \ \ \ \ \mbox{\hyperlink{structCoupledChua}{CoupledChua}}\ system\{params,\ Rc\};}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00080}00080\ }
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00081}00081\ \ \ \ \ \textcolor{comment}{//\ =============================}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00082}00082\ \ \ \ \ \textcolor{comment}{//\ Condiciones\ iniciales}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00083}00083\ \ \ \ \ \textcolor{comment}{//\ =============================}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00084}00084\ \ \ \ \ \mbox{\hyperlink{structVec6}{Vec6}}\ y\{0.1,\ 0.0,\ 0.0,\ \ \textcolor{comment}{//\ Oscilador\ A}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00085}00085\ \ \ \ \ \ \ \ \ \ \ \ 0.2,\ 0.1,\ 0.0\};\ \textcolor{comment}{//\ Oscilador\ B}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00086}00086\ }
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00087}00087\ \ \ \ \ \textcolor{comment}{//\ =============================}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00088}00088\ \ \ \ \ \textcolor{comment}{//\ Preparar\ archivos\ de\ salida}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00089}00089\ \ \ \ \ \textcolor{comment}{//\ =============================}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00090}00090\ \ \ \ \ std::filesystem::create\_directories(\textcolor{stringliteral}{"{}results"{}});}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00091}00091\ }
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00092}00092\ \ \ \ \ std::ofstream\ oscA(\textcolor{stringliteral}{"{}results/chua\_A.dat"{}});}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00093}00093\ \ \ \ \ std::ofstream\ oscB(\textcolor{stringliteral}{"{}results/chua\_B.dat"{}});}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00094}00094\ \ \ \ \ std::ofstream\ sync1(\textcolor{stringliteral}{"{}results/chua\_sync1.dat"{}});}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00095}00095\ \ \ \ \ std::ofstream\ sync2(\textcolor{stringliteral}{"{}results/chua\_sync2.dat"{}});}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00096}00096\ }
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00097}00097\ \ \ \ \ oscA\ <<\ \textcolor{stringliteral}{"{}\#\ t\ v1a\ v2a\ iLa\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00098}00098\ \ \ \ \ oscB\ <<\ \textcolor{stringliteral}{"{}\#\ t\ v1b\ v2b\ iLb\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00099}00099\ \ \ \ \ sync1\ <<\ \textcolor{stringliteral}{"{}\#\ v2a\ v2b\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00100}00100\ \ \ \ \ sync2\ <<\ \textcolor{stringliteral}{"{}\#\ v1a\ v1b\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00101}00101\ }
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00102}00102\ \ \ \ \ \textcolor{comment}{//\ =============================}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00103}00103\ \ \ \ \ \textcolor{comment}{//\ Bucle\ de\ integración}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00104}00104\ \ \ \ \ \textcolor{comment}{//\ =============================}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00105}00105\ \ \ \ \ \textcolor{keywordtype}{int}\ steps\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}((tf\ -\/\ t0)\ /\ dt);}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00106}00106\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ steps;\ i++)\ \{}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00107}00107\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ t\ =\ t0\ +\ i\ *\ dt;}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00108}00108\ }
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00109}00109\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (i\ \%\ 50\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00110}00110\ \ \ \ \ \ \ \ \ \ \ \ \ oscA\ <<\ t\ <<\ \textcolor{stringliteral}{"{}\ "{}}\ <<\ y.x1\ <<\ \textcolor{stringliteral}{"{}\ "{}}\ <<\ y.x2\ <<\ \textcolor{stringliteral}{"{}\ "{}}\ <<\ y.x3\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00111}00111\ \ \ \ \ \ \ \ \ \ \ \ \ oscB\ <<\ t\ <<\ \textcolor{stringliteral}{"{}\ "{}}\ <<\ y.x4\ <<\ \textcolor{stringliteral}{"{}\ "{}}\ <<\ y.x5\ <<\ \textcolor{stringliteral}{"{}\ "{}}\ <<\ y.x6\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00112}00112\ \ \ \ \ \ \ \ \ \ \ \ \ sync1\ <<\ y.x2\ <<\ \textcolor{stringliteral}{"{}\ "{}}\ <<\ y.x5\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};\ \textcolor{comment}{//\ comparar\ v2a\ vs\ v2b}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00113}00113\ \ \ \ \ \ \ \ \ \ \ \ \ sync2\ <<\ y.x1\ <<\ \textcolor{stringliteral}{"{}\ "{}}\ <<\ y.x4\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};\ \textcolor{comment}{//\ comparar\ v1a\ vs\ v1b}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00114}00114\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00115}00115\ }
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00116}00116\ \ \ \ \ \ \ \ \ y\ =\ \mbox{\hyperlink{classRK4__6D_a0ea0c83250dfe6cfc24d0f2e7ac208ec}{RK4\_6D::step}}([\&](\textcolor{keywordtype}{double}\ tt,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structVec6}{Vec6}}\&\ Y)\ \{\ \textcolor{keywordflow}{return}\ system.deriv(tt,\ Y);\ \},}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00117}00117\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ t,\ y,\ dt);}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00118}00118\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00119}00119\ }
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00120}00120\ \ \ \ \ \textcolor{comment}{//\ =============================}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00121}00121\ \ \ \ \ \textcolor{comment}{//\ Mensaje\ final}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00122}00122\ \ \ \ \ \textcolor{comment}{//\ =============================}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00123}00123\ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)nSimulación\ de\ dos\ osciladores\ acoplados\ finalizada.\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00124}00124\ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}Resistencia\ de\ acoplamiento\ usada:\ "{}}\ <<\ Rc\ <<\ \textcolor{stringliteral}{"{}\ Ohms\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00125}00125\ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}Datos\ guardados\ en\ la\ carpeta\ 'results'.\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00126}00126\ }
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00127}00127\ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00128}00128\ \}}
+
+\end{DoxyCode}

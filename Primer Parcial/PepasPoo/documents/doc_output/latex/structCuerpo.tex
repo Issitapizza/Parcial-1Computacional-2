@@ -1,0 +1,164 @@
+\doxysection{Cuerpo Struct Reference}
+\hypertarget{structCuerpo}{}\label{structCuerpo}\index{Cuerpo@{Cuerpo}}
+
+
+{\ttfamily \#include $<$particula.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{structCuerpo_a123bf32906b254063a8424bdc3862db0}{Inicie}} (double x0, double y0, double Vx0, double Vy0, double m0, double R0)
+\item 
+void \mbox{\hyperlink{structCuerpo_a4f228e761c73109db56a018ea5947b02}{Muevase}} (double dt)
+\item 
+void \mbox{\hyperlink{structCuerpo_afdf528e6cc9f5c14182cc3e893dbc4e4}{Rebote\+Paredes}} (double W, double H)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+double \mbox{\hyperlink{structCuerpo_a12221e3560f03913fbd8de22a051041c}{x}}
+\item 
+double \mbox{\hyperlink{structCuerpo_a185e33665c415a5860d50757d36a59ef}{y}}
+\item 
+double \mbox{\hyperlink{structCuerpo_a2a922e0f91297bae34b80bde5755deb9}{Vx}}
+\item 
+double \mbox{\hyperlink{structCuerpo_a1a4a387d54448789e0e7625be9bc0771}{Vy}}
+\item 
+double \mbox{\hyperlink{structCuerpo_ab6d4073e0eb113b5ca7bf8fdf10d82d9}{m}}
+\item 
+double \mbox{\hyperlink{structCuerpo_adb6f8df365c3d2a991e2d1872e0ace39}{R}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \mbox{\hyperlink{particula_8h_source_l00008}{8}} of file \mbox{\hyperlink{particula_8h_source}{particula.\+h}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{structCuerpo_a123bf32906b254063a8424bdc3862db0}\label{structCuerpo_a123bf32906b254063a8424bdc3862db0} 
+\index{Cuerpo@{Cuerpo}!Inicie@{Inicie}}
+\index{Inicie@{Inicie}!Cuerpo@{Cuerpo}}
+\doxysubsubsection{\texorpdfstring{Inicie()}{Inicie()}}
+{\footnotesize\ttfamily void Cuerpo\+::\+Inicie (\begin{DoxyParamCaption}\item[{double}]{x0,  }\item[{double}]{y0,  }\item[{double}]{Vx0,  }\item[{double}]{Vy0,  }\item[{double}]{m0,  }\item[{double}]{R0 }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{particula_8cpp_source_l00006}{6}} of file \mbox{\hyperlink{particula_8cpp_source}{particula.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00006\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00007\ \ \ \ \ \mbox{\hyperlink{structCuerpo_a12221e3560f03913fbd8de22a051041c}{x}}=x0;\ \mbox{\hyperlink{structCuerpo_a185e33665c415a5860d50757d36a59ef}{y}}=y0;\ \mbox{\hyperlink{structCuerpo_a2a922e0f91297bae34b80bde5755deb9}{Vx}}=Vx0;\ \mbox{\hyperlink{structCuerpo_a1a4a387d54448789e0e7625be9bc0771}{Vy}}=Vy0;\ \mbox{\hyperlink{structCuerpo_ab6d4073e0eb113b5ca7bf8fdf10d82d9}{m}}=m0;\ \mbox{\hyperlink{structCuerpo_adb6f8df365c3d2a991e2d1872e0ace39}{R}}=R0;}
+\DoxyCodeLine{00008\ \}}
+
+\end{DoxyCode}
+\Hypertarget{structCuerpo_a4f228e761c73109db56a018ea5947b02}\label{structCuerpo_a4f228e761c73109db56a018ea5947b02} 
+\index{Cuerpo@{Cuerpo}!Muevase@{Muevase}}
+\index{Muevase@{Muevase}!Cuerpo@{Cuerpo}}
+\doxysubsubsection{\texorpdfstring{Muevase()}{Muevase()}}
+{\footnotesize\ttfamily void Cuerpo\+::\+Muevase (\begin{DoxyParamCaption}\item[{double}]{dt }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{particula_8cpp_source_l00010}{10}} of file \mbox{\hyperlink{particula_8cpp_source}{particula.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00010\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00011\ \ \ \ \ \mbox{\hyperlink{structCuerpo_a12221e3560f03913fbd8de22a051041c}{x}}\ +=\ \mbox{\hyperlink{structCuerpo_a2a922e0f91297bae34b80bde5755deb9}{Vx}}*dt;}
+\DoxyCodeLine{00012\ \ \ \ \ \mbox{\hyperlink{structCuerpo_a185e33665c415a5860d50757d36a59ef}{y}}\ +=\ \mbox{\hyperlink{structCuerpo_a1a4a387d54448789e0e7625be9bc0771}{Vy}}*dt;}
+\DoxyCodeLine{00013\ \}}
+
+\end{DoxyCode}
+\Hypertarget{structCuerpo_afdf528e6cc9f5c14182cc3e893dbc4e4}\label{structCuerpo_afdf528e6cc9f5c14182cc3e893dbc4e4} 
+\index{Cuerpo@{Cuerpo}!ReboteParedes@{ReboteParedes}}
+\index{ReboteParedes@{ReboteParedes}!Cuerpo@{Cuerpo}}
+\doxysubsubsection{\texorpdfstring{ReboteParedes()}{ReboteParedes()}}
+{\footnotesize\ttfamily void Cuerpo\+::\+Rebote\+Paredes (\begin{DoxyParamCaption}\item[{double}]{W,  }\item[{double}]{H }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{particula_8cpp_source_l00015}{15}} of file \mbox{\hyperlink{particula_8cpp_source}{particula.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00015\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{keywordflow}{if}(\mbox{\hyperlink{structCuerpo_a12221e3560f03913fbd8de22a051041c}{x}}\ -\/\ \mbox{\hyperlink{structCuerpo_adb6f8df365c3d2a991e2d1872e0ace39}{R}}\ <\ 0)\{\ \mbox{\hyperlink{structCuerpo_a12221e3560f03913fbd8de22a051041c}{x}}\ =\ \mbox{\hyperlink{structCuerpo_adb6f8df365c3d2a991e2d1872e0ace39}{R}};\ \mbox{\hyperlink{structCuerpo_a2a922e0f91297bae34b80bde5755deb9}{Vx}}\ =\ -\/\mbox{\hyperlink{structCuerpo_a2a922e0f91297bae34b80bde5755deb9}{Vx}};\ \}}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordflow}{if}(\mbox{\hyperlink{structCuerpo_a12221e3560f03913fbd8de22a051041c}{x}}\ +\ \mbox{\hyperlink{structCuerpo_adb6f8df365c3d2a991e2d1872e0ace39}{R}}\ >\ W)\{\ \mbox{\hyperlink{structCuerpo_a12221e3560f03913fbd8de22a051041c}{x}}\ =\ W\ -\/\ \mbox{\hyperlink{structCuerpo_adb6f8df365c3d2a991e2d1872e0ace39}{R}};\ \mbox{\hyperlink{structCuerpo_a2a922e0f91297bae34b80bde5755deb9}{Vx}}\ =\ -\/\mbox{\hyperlink{structCuerpo_a2a922e0f91297bae34b80bde5755deb9}{Vx}};\ \}}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordflow}{if}(\mbox{\hyperlink{structCuerpo_a185e33665c415a5860d50757d36a59ef}{y}}\ -\/\ \mbox{\hyperlink{structCuerpo_adb6f8df365c3d2a991e2d1872e0ace39}{R}}\ <\ 0)\{\ \mbox{\hyperlink{structCuerpo_a185e33665c415a5860d50757d36a59ef}{y}}\ =\ \mbox{\hyperlink{structCuerpo_adb6f8df365c3d2a991e2d1872e0ace39}{R}};\ \mbox{\hyperlink{structCuerpo_a1a4a387d54448789e0e7625be9bc0771}{Vy}}\ =\ -\/\mbox{\hyperlink{structCuerpo_a1a4a387d54448789e0e7625be9bc0771}{Vy}};\ \}}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordflow}{if}(\mbox{\hyperlink{structCuerpo_a185e33665c415a5860d50757d36a59ef}{y}}\ +\ \mbox{\hyperlink{structCuerpo_adb6f8df365c3d2a991e2d1872e0ace39}{R}}\ >\ H)\{\ \mbox{\hyperlink{structCuerpo_a185e33665c415a5860d50757d36a59ef}{y}}\ =\ H\ -\/\ \mbox{\hyperlink{structCuerpo_adb6f8df365c3d2a991e2d1872e0ace39}{R}};\ \mbox{\hyperlink{structCuerpo_a1a4a387d54448789e0e7625be9bc0771}{Vy}}\ =\ -\/\mbox{\hyperlink{structCuerpo_a1a4a387d54448789e0e7625be9bc0771}{Vy}};\ \}}
+\DoxyCodeLine{00020\ \}}
+
+\end{DoxyCode}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structCuerpo_ab6d4073e0eb113b5ca7bf8fdf10d82d9}\label{structCuerpo_ab6d4073e0eb113b5ca7bf8fdf10d82d9} 
+\index{Cuerpo@{Cuerpo}!m@{m}}
+\index{m@{m}!Cuerpo@{Cuerpo}}
+\doxysubsubsection{\texorpdfstring{m}{m}}
+{\footnotesize\ttfamily double Cuerpo\+::m}
+
+
+
+Definition at line \mbox{\hyperlink{particula_8h_source_l00009}{9}} of file \mbox{\hyperlink{particula_8h_source}{particula.\+h}}.
+
+\Hypertarget{structCuerpo_adb6f8df365c3d2a991e2d1872e0ace39}\label{structCuerpo_adb6f8df365c3d2a991e2d1872e0ace39} 
+\index{Cuerpo@{Cuerpo}!R@{R}}
+\index{R@{R}!Cuerpo@{Cuerpo}}
+\doxysubsubsection{\texorpdfstring{R}{R}}
+{\footnotesize\ttfamily double Cuerpo\+::R}
+
+
+
+Definition at line \mbox{\hyperlink{particula_8h_source_l00009}{9}} of file \mbox{\hyperlink{particula_8h_source}{particula.\+h}}.
+
+\Hypertarget{structCuerpo_a2a922e0f91297bae34b80bde5755deb9}\label{structCuerpo_a2a922e0f91297bae34b80bde5755deb9} 
+\index{Cuerpo@{Cuerpo}!Vx@{Vx}}
+\index{Vx@{Vx}!Cuerpo@{Cuerpo}}
+\doxysubsubsection{\texorpdfstring{Vx}{Vx}}
+{\footnotesize\ttfamily double Cuerpo\+::\+Vx}
+
+
+
+Definition at line \mbox{\hyperlink{particula_8h_source_l00009}{9}} of file \mbox{\hyperlink{particula_8h_source}{particula.\+h}}.
+
+\Hypertarget{structCuerpo_a1a4a387d54448789e0e7625be9bc0771}\label{structCuerpo_a1a4a387d54448789e0e7625be9bc0771} 
+\index{Cuerpo@{Cuerpo}!Vy@{Vy}}
+\index{Vy@{Vy}!Cuerpo@{Cuerpo}}
+\doxysubsubsection{\texorpdfstring{Vy}{Vy}}
+{\footnotesize\ttfamily double Cuerpo\+::\+Vy}
+
+
+
+Definition at line \mbox{\hyperlink{particula_8h_source_l00009}{9}} of file \mbox{\hyperlink{particula_8h_source}{particula.\+h}}.
+
+\Hypertarget{structCuerpo_a12221e3560f03913fbd8de22a051041c}\label{structCuerpo_a12221e3560f03913fbd8de22a051041c} 
+\index{Cuerpo@{Cuerpo}!x@{x}}
+\index{x@{x}!Cuerpo@{Cuerpo}}
+\doxysubsubsection{\texorpdfstring{x}{x}}
+{\footnotesize\ttfamily double Cuerpo\+::x}
+
+
+
+Definition at line \mbox{\hyperlink{particula_8h_source_l00009}{9}} of file \mbox{\hyperlink{particula_8h_source}{particula.\+h}}.
+
+\Hypertarget{structCuerpo_a185e33665c415a5860d50757d36a59ef}\label{structCuerpo_a185e33665c415a5860d50757d36a59ef} 
+\index{Cuerpo@{Cuerpo}!y@{y}}
+\index{y@{y}!Cuerpo@{Cuerpo}}
+\doxysubsubsection{\texorpdfstring{y}{y}}
+{\footnotesize\ttfamily double Cuerpo\+::y}
+
+
+
+Definition at line \mbox{\hyperlink{particula_8h_source_l00009}{9}} of file \mbox{\hyperlink{particula_8h_source}{particula.\+h}}.
+
+
+
+The documentation for this struct was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{particula_8h}{particula.\+h}}\item 
+\mbox{\hyperlink{particula_8cpp}{particula.\+cpp}}\end{DoxyCompactItemize}

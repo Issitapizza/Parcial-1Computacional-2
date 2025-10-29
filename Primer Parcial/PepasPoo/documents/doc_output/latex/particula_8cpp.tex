@@ -1,0 +1,85 @@
+\doxysection{particula.\+cpp File Reference}
+\hypertarget{particula_8cpp}{}\label{particula_8cpp}\index{particula.cpp@{particula.cpp}}
+{\ttfamily \#include "{}particula.\+h"{}}\newline
+{\ttfamily \#include $<$algorithm$>$}\newline
+Include dependency graph for particula.\+cpp\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=230pt]{particula_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{particula_8cpp_acf654102954b57265bd1cc9453c543ee}{Colision}} (\mbox{\hyperlink{structCuerpo}{Cuerpo}} \&p1, \mbox{\hyperlink{structCuerpo}{Cuerpo}} \&p2)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{particula_8cpp_acf654102954b57265bd1cc9453c543ee}\label{particula_8cpp_acf654102954b57265bd1cc9453c543ee} 
+\index{particula.cpp@{particula.cpp}!Colision@{Colision}}
+\index{Colision@{Colision}!particula.cpp@{particula.cpp}}
+\doxysubsubsection{\texorpdfstring{Colision()}{Colision()}}
+{\footnotesize\ttfamily void Colision (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structCuerpo}{Cuerpo}} \&}]{p1,  }\item[{\mbox{\hyperlink{structCuerpo}{Cuerpo}} \&}]{p2 }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{particula_8cpp_source_l00022}{22}} of file \mbox{\hyperlink{particula_8cpp_source}{particula.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00022\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{double}\ dx\ =\ p2.\mbox{\hyperlink{structCuerpo_a12221e3560f03913fbd8de22a051041c}{x}}\ -\/\ p1.\mbox{\hyperlink{structCuerpo_a12221e3560f03913fbd8de22a051041c}{x}},\ dy\ =\ p2.\mbox{\hyperlink{structCuerpo_a185e33665c415a5860d50757d36a59ef}{y}}\ -\/\ p1.\mbox{\hyperlink{structCuerpo_a185e33665c415a5860d50757d36a59ef}{y}};}
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keywordtype}{double}\ dist2\ =\ dx*dx\ +\ dy*dy;}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{double}\ Rsum\ \ =\ p1.\mbox{\hyperlink{structCuerpo_adb6f8df365c3d2a991e2d1872e0ace39}{R}}\ +\ p2.\mbox{\hyperlink{structCuerpo_adb6f8df365c3d2a991e2d1872e0ace39}{R}};}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordflow}{if}(dist2\ >=\ Rsum*Rsum)\ \textcolor{keywordflow}{return};\ \textcolor{comment}{//\ no\ hay\ contacto}}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{double}\ dist\ =\ sqrt(dist2);}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordflow}{if}(dist\ ==\ 0)\ \{}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ dist\ =\ 1e-\/12;}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ dx\ =\ Rsum;\ dy\ =\ 0;}
+\DoxyCodeLine{00033\ \ \ \ \ \}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{double}\ nx\ =\ dx/dist,\ ny\ =\ dy/dist;}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{double}\ dvx\ =\ p1.\mbox{\hyperlink{structCuerpo_a2a922e0f91297bae34b80bde5755deb9}{Vx}}\ -\/\ p2.\mbox{\hyperlink{structCuerpo_a2a922e0f91297bae34b80bde5755deb9}{Vx}};}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{double}\ dvy\ =\ p1.\mbox{\hyperlink{structCuerpo_a1a4a387d54448789e0e7625be9bc0771}{Vy}}\ -\/\ p2.\mbox{\hyperlink{structCuerpo_a1a4a387d54448789e0e7625be9bc0771}{Vy}};}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{double}\ vn\ \ =\ dvx*nx\ +\ dvy*ny;}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keywordflow}{if}(vn\ >\ 0)\ \{}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ overlap\ =\ Rsum\ -\/\ dist;}
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}(overlap\ >\ 0)\{}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ invM\ =\ 1.0/p1.\mbox{\hyperlink{structCuerpo_ab6d4073e0eb113b5ca7bf8fdf10d82d9}{m}}\ +\ 1.0/p2.\mbox{\hyperlink{structCuerpo_ab6d4073e0eb113b5ca7bf8fdf10d82d9}{m}};}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ w1\ =\ (1.0/p1.\mbox{\hyperlink{structCuerpo_ab6d4073e0eb113b5ca7bf8fdf10d82d9}{m}})/invM,\ w2\ =\ (1.0/p2.\mbox{\hyperlink{structCuerpo_ab6d4073e0eb113b5ca7bf8fdf10d82d9}{m}})/invM;}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \ \ \ \ p1.\mbox{\hyperlink{structCuerpo_a12221e3560f03913fbd8de22a051041c}{x}}\ -\/=\ w1*overlap*nx;\ p1.\mbox{\hyperlink{structCuerpo_a185e33665c415a5860d50757d36a59ef}{y}}\ -\/=\ w1*overlap*ny;}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \ \ \ \ p2.\mbox{\hyperlink{structCuerpo_a12221e3560f03913fbd8de22a051041c}{x}}\ +=\ w2*overlap*nx;\ p2.\mbox{\hyperlink{structCuerpo_a185e33665c415a5860d50757d36a59ef}{y}}\ +=\ w2*overlap*ny;}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00050\ \ \ \ \ \}}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keywordtype}{double}\ invM1\ =\ 1.0/p1.\mbox{\hyperlink{structCuerpo_ab6d4073e0eb113b5ca7bf8fdf10d82d9}{m}},\ invM2\ =\ 1.0/p2.\mbox{\hyperlink{structCuerpo_ab6d4073e0eb113b5ca7bf8fdf10d82d9}{m}};}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keywordtype}{double}\ J\ =\ -\/(1.0\ +\ 1.0)\ *\ vn\ /\ (invM1\ +\ invM2);}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordtype}{double}\ Jx\ =\ J*nx,\ Jy\ =\ J*ny;}
+\DoxyCodeLine{00056\ \ \ \ \ p1.\mbox{\hyperlink{structCuerpo_a2a922e0f91297bae34b80bde5755deb9}{Vx}}\ +=\ Jx*invM1;\ p1.\mbox{\hyperlink{structCuerpo_a1a4a387d54448789e0e7625be9bc0771}{Vy}}\ +=\ Jy*invM1;}
+\DoxyCodeLine{00057\ \ \ \ \ p2.\mbox{\hyperlink{structCuerpo_a2a922e0f91297bae34b80bde5755deb9}{Vx}}\ -\/=\ Jx*invM2;\ p2.\mbox{\hyperlink{structCuerpo_a1a4a387d54448789e0e7625be9bc0771}{Vy}}\ -\/=\ Jy*invM2;}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{keywordtype}{double}\ overlap\ =\ Rsum\ -\/\ dist;}
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{keywordflow}{if}(overlap\ >\ 0)\{}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ invM\ =\ invM1\ +\ invM2;}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ w1\ =\ invM1/invM,\ w2\ =\ invM2/invM;}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ p1.\mbox{\hyperlink{structCuerpo_a12221e3560f03913fbd8de22a051041c}{x}}\ -\/=\ w1*overlap*nx;\ p1.\mbox{\hyperlink{structCuerpo_a185e33665c415a5860d50757d36a59ef}{y}}\ -\/=\ w1*overlap*ny;}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ p2.\mbox{\hyperlink{structCuerpo_a12221e3560f03913fbd8de22a051041c}{x}}\ +=\ w2*overlap*nx;\ p2.\mbox{\hyperlink{structCuerpo_a185e33665c415a5860d50757d36a59ef}{y}}\ +=\ w2*overlap*ny;}
+\DoxyCodeLine{00065\ \ \ \ \ \}}
+\DoxyCodeLine{00066\ \}}
+
+\end{DoxyCode}
+Here is the caller graph for this function\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{particula_8cpp_acf654102954b57265bd1cc9453c543ee_icgraph}
+\end{center}
+\end{figure}

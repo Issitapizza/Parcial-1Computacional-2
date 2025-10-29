@@ -1,0 +1,77 @@
+\doxysection{main.\+cpp File Reference}
+\hypertarget{main_8cpp}{}\label{main_8cpp}\index{main.cpp@{main.cpp}}
+{\ttfamily \#include "{}simulacion.\+h"{}}\newline
+{\ttfamily \#include $<$iostream$>$}\newline
+Include dependency graph for main.\+cpp\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=269pt]{main_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}{main}} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}\label{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4} 
+\index{main.cpp@{main.cpp}!main@{main}}
+\index{main@{main}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily int main (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{main_8cpp_source_l00006}{6}} of file \mbox{\hyperlink{main_8cpp_source}{main.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00006\ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00007\ \ \ \ \ \mbox{\hyperlink{structParametros}{Parametros}}\ par;}
+\DoxyCodeLine{00008\ \ \ \ \ par.\mbox{\hyperlink{structParametros_a06de02576f660ddff3db43f6e3837970}{m}}\ =\ 1.0;}
+\DoxyCodeLine{00009\ \ \ \ \ par.\mbox{\hyperlink{structParametros_a0d7b53465e4018c2e726ed941a8a45d5}{R}}\ =\ 0.5;}
+\DoxyCodeLine{00010\ \ \ \ \ par.\mbox{\hyperlink{structParametros_afcf696aa0ec2a8cbe13fbc7bba03476e}{dt}}\ =\ 0.05;}
+\DoxyCodeLine{00011\ \ \ \ \ par.\mbox{\hyperlink{structParametros_ae8318b117ac14374370d171d32010354}{T}}\ =\ 200.0;}
+\DoxyCodeLine{00012\ \ \ \ \ par.\mbox{\hyperlink{structParametros_a8003bc9c9e5ffb1cccbbbf06ca016120}{vmin}}\ =\ 1.0;}
+\DoxyCodeLine{00013\ \ \ \ \ par.\mbox{\hyperlink{structParametros_af5c3609ed03b87e4447d8ddbbb767bfc}{vmax}}\ =\ 2.0;}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}Ancho\ del\ billar\ W:\ "{}};\ std::cin\ >>\ par.\mbox{\hyperlink{structParametros_a78dbf97e441e3b8fa1a5d523d49644ac}{W}};}
+\DoxyCodeLine{00016\ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}Alto\ \ del\ billar\ H:\ "{}};\ std::cin\ >>\ par.\mbox{\hyperlink{structParametros_a3e59eebc900ecf5813f1a03291c8d244}{H}};}
+\DoxyCodeLine{00017\ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}Numero\ de\ particulas\ N:\ "{}};\ std::cin\ >>\ par.\mbox{\hyperlink{structParametros_a483cff2f8801ea4ab7bfff9e12923a1a}{N}};}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}Radio\ de\ cada\ particula\ R\ [0.5]:\ "{}};}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordflow}{if}(!(std::cin\ >>\ par.\mbox{\hyperlink{structParametros_a0d7b53465e4018c2e726ed941a8a45d5}{R}}))\{\ std::cin.clear();\ std::cin.ignore(1e6,\textcolor{charliteral}{'\(\backslash\)n'});\ par.\mbox{\hyperlink{structParametros_a0d7b53465e4018c2e726ed941a8a45d5}{R}}=0.5;\ \}}
+\DoxyCodeLine{00021\ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}Paso\ de\ tiempo\ dt\ [0.05]:\ "{}};}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordflow}{if}(!(std::cin\ >>\ par.\mbox{\hyperlink{structParametros_afcf696aa0ec2a8cbe13fbc7bba03476e}{dt}}))\{\ std::cin.clear();\ std::cin.ignore(1e6,\textcolor{charliteral}{'\(\backslash\)n'});\ par.\mbox{\hyperlink{structParametros_afcf696aa0ec2a8cbe13fbc7bba03476e}{dt}}=0.05;\ \}}
+\DoxyCodeLine{00023\ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}Tiempo\ total\ T\ [200]:\ "{}};}
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keywordflow}{if}(!(std::cin\ >>\ par.\mbox{\hyperlink{structParametros_ae8318b117ac14374370d171d32010354}{T}}))\{\ std::cin.clear();\ std::cin.ignore(1e6,\textcolor{charliteral}{'\(\backslash\)n'});\ par.\mbox{\hyperlink{structParametros_ae8318b117ac14374370d171d32010354}{T}}=200.0;\ \}}
+\DoxyCodeLine{00025\ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}Velocidad\ inicial\ minima\ vmin\ [1.0]:\ "{}};}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordflow}{if}(!(std::cin\ >>\ par.\mbox{\hyperlink{structParametros_a8003bc9c9e5ffb1cccbbbf06ca016120}{vmin}}))\{\ std::cin.clear();\ std::cin.ignore(1e6,\textcolor{charliteral}{'\(\backslash\)n'});\ par.\mbox{\hyperlink{structParametros_a8003bc9c9e5ffb1cccbbbf06ca016120}{vmin}}=1.0;\ \}}
+\DoxyCodeLine{00027\ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}Velocidad\ inicial\ maxima\ vmax\ [2.0]:\ "{}};}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordflow}{if}(!(std::cin\ >>\ par.\mbox{\hyperlink{structParametros_af5c3609ed03b87e4447d8ddbbb767bfc}{vmax}}))\{\ std::cin.clear();\ std::cin.ignore(1e6,\textcolor{charliteral}{'\(\backslash\)n'});\ par.\mbox{\hyperlink{structParametros_af5c3609ed03b87e4447d8ddbbb767bfc}{vmax}}=2.0;\ \}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordflow}{if}(par.\mbox{\hyperlink{structParametros_a483cff2f8801ea4ab7bfff9e12923a1a}{N}}\ <=\ 0)\{}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ std::cerr\ <<\ \textcolor{stringliteral}{"{}N\ debe\ ser\ >\ 0\(\backslash\)n"{}};}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 1;}
+\DoxyCodeLine{00033\ \ \ \ \ \}}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordflow}{if}(par.\mbox{\hyperlink{structParametros_af5c3609ed03b87e4447d8ddbbb767bfc}{vmax}}\ <\ par.\mbox{\hyperlink{structParametros_a8003bc9c9e5ffb1cccbbbf06ca016120}{vmin}})\ std::swap(par.\mbox{\hyperlink{structParametros_a8003bc9c9e5ffb1cccbbbf06ca016120}{vmin}},\ par.\mbox{\hyperlink{structParametros_af5c3609ed03b87e4447d8ddbbb767bfc}{vmax}});}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{comment}{//\ -\/-\/-\/\ POO\ -\/-\/-\/}}
+\DoxyCodeLine{00037\ \ \ \ \ \mbox{\hyperlink{classSimulacion}{Simulacion}}\ sim(par);}
+\DoxyCodeLine{00038\ \ \ \ \ sim.InicializarParticulas();}
+\DoxyCodeLine{00039\ \ \ \ \ sim.Ejecutar();}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{00042\ \}}
+
+\end{DoxyCode}
+Here is the call graph for this function\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4_cgraph}
+\end{center}
+\end{figure}
